@@ -66,9 +66,9 @@ Web app:
 python app/app.py    # open http://127.0.0.1:5050
 ```
 
-The trained model is too large for git. Download `resnet50_tuned.keras` (weights only, 95 MB) from the
-[v1.0 release](https://github.com/mishrasurya/sdermoai-skin-lesion-guidance/releases/tag/v1.0) into `models/`,
-or train it with the scripts above.
+The trained model is too large for git. `python tools/fetch_model.py` downloads `resnet50_tuned.keras`
+(weights only, 95 MB) from the [v1.0 release](https://github.com/mishrasurya/sdermoai-skin-lesion-guidance/releases/tag/v1.0)
+into `models/`. It can also be trained with the scripts above.
 
 Port 5050 is used because macOS AirPlay uses port 5000. All settings are in `config.yaml`.
 
@@ -82,7 +82,7 @@ src/              data split and pipeline, models, training, evaluation, statist
 app/              Flask app (templates, CSS, JS), local history, model insights page
 recommendation/   rules.json (advice per class and safety rules)
 tests/            pytest tests (split leakage, pipeline, recommendation safety, app, browser)
-tools/            check that the app preprocessing matches the evaluation pipeline
+tools/            model download, check that the app preprocessing matches the evaluation pipeline
 data/splits/      train/val/test CSV files
 results/          metrics, predictions, confusion matrices, curves, Grad-CAM, logs
 ```

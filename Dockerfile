@@ -8,10 +8,9 @@ COPY requirements-deploy.txt .
 RUN pip install --no-cache-dir -r requirements-deploy.txt
 
 COPY --chown=user . .
-# trained ResNet-50 (weights only, 95 MB) from the GitHub release
-ADD --chown=user https://github.com/mishrasurya/sdermoai-skin-lesion-guidance/releases/download/v1.0/resnet50_tuned.keras models/resnet50_tuned.keras
-
 USER user
+# trained ResNet-50 (weights only, 95 MB) from the GitHub release, checksum checked
+RUN python tools/fetch_model.py
 ENV SKIN_PUBLIC_DEMO=1 \
     SKIN_HISTORY_DIR=/tmp/sdermoai_history \
     TF_CPP_MIN_LOG_LEVEL=2 \
