@@ -1,6 +1,6 @@
-# Skin Disease Detection and Personalized Skincare Recommendation
+# Deep Learning Based Skin Disease Detection and Personalized Skincare Recommendation System
 
-M.Tech project, IIT Patna. Supervisor: Prof. Rajiv Misra.
+M.Tech thesis, IIT Patna. Student: Surya Prakash Mishra (Roll No. 25s08res74). Supervisor: Prof. Rajiv Misra.
 
 A CNN classifies a dermoscopic image into one of the seven HAM10000 classes
 (akiec, bcc, bkl, df, mel, nv, vasc), Grad-CAM shows which part of the image the model used,
@@ -75,6 +75,13 @@ Port 5050 is used because macOS AirPlay uses port 5000. All settings are in `con
 The `Dockerfile` runs the app on a Linux server with CPU TensorFlow (`requirements-deploy.txt`).
 There, `SKIN_PUBLIC_DEMO=1` gives every visitor an anonymous cookie, so each visitor sees only their own history.
 
+## Tests
+
+`pytest -q` runs 133 tests. The 3 tests in `tests/test_thesis_consistency.py` compare the thesis text with the
+result files; they need the thesis sources, which are not published here, so they are skipped. Table 4.2 of the
+thesis lists 131 tests; the 2 extra tests in `test_app.py` were added afterwards for the public demo mode
+(each visitor sees only their own history).
+
 ## Project layout
 
 ```
@@ -94,3 +101,10 @@ results/          metrics, predictions, confusion matrices, curves, Grad-CAM, lo
 - Very small test classes (10 df, 29 vasc images). Skin type is not recorded in HAM10000, so performance on darker skin was not measured.
 - Confidence is not calibrated; below 0.60 the app only advises seeing a dermatologist.
 - The advice text has not been reviewed by a dermatologist.
+
+## License
+
+The code is under the MIT License (see `LICENSE`). The HAM10000 data and the files derived from it
+(`data/`, Grad-CAM images and app screenshots in `results/`) remain under the dataset's
+CC BY-NC 4.0 license: Tschandl P, Rosendahl C, Kittler H. The HAM10000 dataset, a large collection of
+multi-source dermatoscopic images of common pigmented skin lesions. Sci Data 5, 180161 (2018).
