@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+.DS_Store
+
+# dataset images and trained models are too large for git
+data/raw
+data/downloads/
+models/
+*.keras
+
+# local app history (uploaded images)
+app_data/
+
+results/coverage_html/

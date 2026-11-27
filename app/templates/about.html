@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block heading %}About Project{% endblock %}
+{% block content %}
+<section class="card">
+  <span class="badge badge-teal">M.Tech (AI &amp; DSE) · IIT Patna</span>
+  <h1 class="about-title mt-s">Deep Learning Based Skin Disease Detection &amp; Personalized Skincare Recommendation System</h1>
+  <p class="muted small mt-s">Surya Prakash Mishra (Roll No. 25S08RES74) · Supervisor: Prof. Rajiv Misra, Department of Computer Science and Engineering</p>
+  <p class="small"><b>SdermoAI</b> (Intelligent Skin Analysis) is the web application developed for this research system:
+    AI-Powered Skin Lesion Screening Support · Deep Learning | {{ model_label }} | Explainable AI | Personalized Skincare Guidance ·
+    M.Tech. Research Project | IIT Patna.</p>
+</section>
+
+<div class="grid g-2 mt">
+  <section class="card prose">
+    <h2>Introduction &amp; problem statement</h2>
+    <p class="mt-s">Convolutional neural networks can classify dermoscopic images of skin lesions, but most published systems stop at a
+      class label. A user without medical training does not learn what the label means or what to do next.</p>
+    <p>This project builds a prototype that (a) predicts the category of a skin lesion from a dermoscopic image, (b) shows which image
+      regions influenced the prediction, and (c) gives safe, general guidance linked to the prediction and personalized with a short
+      user profile, including a clear dermatologist referral where needed.</p>
+  </section>
+  <section class="card prose">
+    <h2>Objectives</h2>
+    <ul class="mt-s">
+      <li>Lesion-wise train/validation/test split of HAM10000 without leakage.</li>
+      <li>EfficientNetB0 and ResNet-50 with two-stage transfer learning and class weights.</li>
+      <li>Fair comparison with confidence intervals and a paired significance test.</li>
+      <li>Grad-CAM explanations for every prediction.</li>
+      <li>Personalized, rule-based guidance with safety rules.</li>
+      <li>A web application that processes images exactly as during evaluation.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card mt">
+  <h2>System architecture</h2>
+  <div class="arch mt">
+    <div><b>Upload</b>dermoscopic JPG/PNG, validation</div>
+    <div><b>Preprocessing</b>same function as training (224 × 224)</div>
+    <div><b>{{ model_label }}</b>7-class softmax</div>
+    <div><b>Grad-CAM</b>last conv layer heatmap</div>
+    <div><b>Recommendation engine</b>class rules + profile + safety rules</div>
+    <div><b>Results &amp; history</b>stored locally</div>
+  </div>
+  <p class="small muted mt-s">Offline part: data split → two-stage training of both models → validation-based selection → test evaluation and statistics.</p>
+</section>
+
+<div class="mt">
+  <details class="more" open><summary>Research motivation &amp; literature background</summary>
+    <div class="prose small">
+      <p>Dermatologist-level CNN classification was shown by Esteva et al. (2017); reader studies (Haenssle et al., 2018; Brinker et al., 2019;
+        Tschandl et al., 2019) found CNNs competitive with dermatologists on dermoscopic images, but with weaker performance on images unlike
+        the training data. HAM10000 (Tschandl et al., 2018) provides 10,015 dermoscopic images in seven classes with a lesion identifier.
+        Studies on skin-type bias (Adamson &amp; Smith, 2018; Daneshjou et al., 2022) motivate a careful presentation of results.</p>
+      <p>Research gap addressed: classification results are rarely connected to safe, understandable next steps for the user, and image-level
+        splits can overstate test performance.</p>
+    </div></details>
+  <details class="more"><summary>Proposed methodology</summary>
+    <div class="prose small"><ul>
+      <li>Lesion-wise 70/15/15 split with GroupShuffleSplit (seed 42).</li>
+      <li>Resize to 224 × 224; augmentation (flips, rotation, zoom) for training only; balanced class weights.</li>
+      <li>Stage 1: frozen backbone, Adam 1e-3. Stage 2: fine-tuning with BatchNorm frozen; planned (30 layers, 1e-5) and stronger (100 layers, 1e-4) settings.</li>
+      <li>Selection on validation balanced accuracy; final metrics on the untouched test set; lesion-level bootstrap and McNemar test.</li>
+    </ul></div></details>
+  <details class="more"><summary>Dataset — HAM10000</summary>
+    <div class="prose small"><p>{{ "{:,}".format(data.dataset.images) if data else '10,015' }} images, {{ "{:,}".format(data.dataset.unique_lesions) if data else '7,470' }}
+      lesions, seven classes: actinic keratoses / intraepithelial carcinoma (akiec), basal cell carcinoma (bcc), benign keratosis-like lesions (bkl),
+      dermatofibroma (df), melanoma (mel), melanocytic nevus (nv) and vascular lesions (vasc). About two thirds are nevi.</p></div></details>
+  <details class="more"><summary>ResNet-50 and EfficientNetB0</summary>
+    <div class="prose small"><p>ResNet-50 (He et al., 2016) uses residual shortcut connections and bottleneck blocks; EfficientNetB0 (Tan &amp; Le, 2019)
+      uses MBConv blocks with squeeze-and-excitation and has 5.8 × fewer parameters. Both share the same head: global average pooling,
+      dropout 0.2 and a 7-unit softmax layer. ResNet-50 is used in this application because it had the higher validation balanced accuracy and
+      melanoma recall.</p></div></details>
+  <details class="more"><summary>Grad-CAM</summary>
+    <div class="prose small"><p>Gradient-weighted Class Activation Mapping (Selvaraju et al., 2017) weights the last convolutional feature maps by the
+      averaged gradients of the predicted class and produces a coarse heatmap. It explains model behaviour and can expose artefacts; it is not a
+      clinically validated localisation.</p></div></details>
+  <details class="more"><summary>Recommendation engine</summary>
+    <div class="prose small"><ul>
+      <li>Rules per class in <span class="mono">recommendation/rules.json</span>: summary, do's, avoid, general skincare, when to see a doctor.</li>
+      <li>Optional profile: skin reaction to sun (Fitzpatrick groups), age group, skin sensitivity, time outdoors, recent change of the lesion.</li>
+      <li>Safety rules applied last: no products for melanoma, basal cell carcinoma, actinic keratoses or confidence below 0.60; a reported change always triggers a referral.</li>
+      <li>The profile changes the guidance only, never the model's prediction.</li>
+    </ul></div></details>
+  <details class="more"><summary>Technology stack</summary>
+    <div class="prose small"><p>Python 3.11 · TensorFlow 2.18 / Keras 3 (tensorflow-metal on Apple M3 Pro) · scikit-learn · pandas · NumPy ·
+      Flask · HTML/CSS/JavaScript (no frontend framework) · pytest (automated tests) · Selenium (screenshots).</p></div></details>
+  <details class="more"><summary>Limitations</summary>
+    <div class="prose small"><ul>
+      <li>Single dataset of dermoscopic images, mostly lighter skin types; no "unknown" class.</li>
+      <li>Wide confidence intervals for balanced accuracy; very small df and vasc test sets.</li>
+      <li>No external validation, one run per setting, uncalibrated probabilities.</li>
+      <li>No clinical review of predictions or advice; not a medical device.</li>
+    </ul></div></details>
+  <details class="more"><summary>Future scope</summary>
+    <div class="prose small"><ul>
+      <li>External validation (e.g. BCN20000, ISIC 2020) and phone-photo evaluation.</li>
+      <li>Higher resolution, ensembles, vision transformers, patient metadata.</li>
+      <li>Probability calibration and an out-of-distribution ("unknown") output.</li>
+      <li>Dermatologist review of the rules and a user study of the personalized guidance.</li>
+    </ul></div></details>
+</div>
+{% endblock %}

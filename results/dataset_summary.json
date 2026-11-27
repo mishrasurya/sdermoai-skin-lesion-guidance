@@ -1,0 +1,32 @@
+{
+  "images": 10015,
+  "unique_lesions": 7470,
+  "per_class": {
+    "akiec": 327,
+    "bcc": 514,
+    "bkl": 1099,
+    "df": 115,
+    "mel": 1113,
+    "nv": 6705,
+    "vasc": 142
+  },
+  "split_images": {
+    "train": 6959,
+    "val": 1529,
+    "test": 1527
+  },
+  "split_lesions": {
+    "train": 5228,
+    "val": 1121,
+    "test": 1121
+  },
+  "class_weights": {
+    "akiec": 4.4781,
+    "bcc": 2.8485,
+    "bkl": 1.2911,
+    "df": 10.8059,
+    "mel": 1.2894,
+    "nv": 0.2132,
+    "vasc": 10.6897
+  }
+}

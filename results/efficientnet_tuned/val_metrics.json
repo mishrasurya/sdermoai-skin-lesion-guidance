@@ -1,0 +1,9 @@
+{
+  "model": "efficientnet_tuned",
+  "split": "val",
+  "val_images": 1529,
+  "accuracy": 0.7069980379332897,
+  "balanced_accuracy": 0.6863126435135755,
+  "macro_f1": 0.6195605353767454,
+  "mel_recall": 0.6410256410256411
+}

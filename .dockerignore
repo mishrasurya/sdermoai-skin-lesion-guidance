@@ -1,0 +1,10 @@
+.git
+.venv
+.pytest_cache
+**/__pycache__
+models
+data
+app_data
+tests
+results/logs
+results/coverage_html

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+{% set m = data.metrics if data else None %}
+<section class="card hero">
+  <div>
+    <h1>Welcome to SdermoAI</h1>
+    <p class="lead">AI-Powered Skin Lesion Screening Support</p>
+    <p class="tech-line">Deep Learning | {{ model_label }} | Explainable AI | Personalized Skincare Guidance</p>
+    <p class="muted">Upload a dermoscopic image to get a {{ model_label }} prediction for seven HAM10000 lesion types,
+      a Grad-CAM explanation and general guidance based on your optional skin profile.</p>
+    <a class="btn btn-teal mt-s" href="{{ url_for('analyze') }}">Start New Analysis <svg class="icon icon-sm"><use href="#i-right"/></svg></a>
+  </div>
+  <svg class="hero-art" viewBox="0 0 320 220" aria-hidden="true">
+    <defs>
+      <radialGradient id="les" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#5b3423"/><stop offset=".6" stop-color="#8a5a3b"/><stop offset="1" stop-color="#c79a78" stop-opacity="0"/></radialGradient>
+      <radialGradient id="skin" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#f7dccb"/><stop offset="1" stop-color="#eec3a8"/></radialGradient>
+    </defs>
+    <circle cx="170" cy="105" r="84" fill="#d8f0ec"/>
+    <circle cx="160" cy="100" r="62" fill="url(#skin)" stroke="#0f2a4a" stroke-width="9"/>
+    <ellipse cx="158" cy="100" rx="30" ry="24" fill="url(#les)"/>
+    <path d="M205 146 L262 203" stroke="#0f2a4a" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="160" cy="100" r="62" fill="none" stroke="#2dd4bf" stroke-width="2" opacity=".7"/>
+    <g fill="#0f9b8e" opacity=".55"><circle cx="58" cy="52" r="4"/><circle cx="76" cy="170" r="3"/><circle cx="276" cy="58" r="5"/><circle cx="290" cy="120" r="3"/></g>
+  </svg>
+</section>
+
+<div class="grid g-4 mt">
+  <div class="card stat"><div class="stat-icon teal"><svg class="icon"><use href="#i-clock"/></svg></div>
+    <div><div class="stat-label">Total Analyses</div><div class="stat-value">{{ total }}</div><div class="stat-note">saved on this computer</div></div></div>
+  <div class="card stat"><div class="stat-icon navy"><svg class="icon"><use href="#i-layers"/></svg></div>
+    <div><div class="stat-label">Lesion Classes</div><div class="stat-value">7</div><div class="stat-note">HAM10000</div></div></div>
+  <div class="card stat"><div class="stat-icon green"><svg class="icon"><use href="#i-target"/></svg></div>
+    <div><div class="stat-label">Test Accuracy</div><div class="stat-value">{{ '%.1f' % (m.accuracy * 100) if m else '—' }}%</div>
+      <div class="stat-note">{{ model_label }}, {{ m.test_images if m else '' }} test images</div></div></div>
+  <div class="card stat"><div class="stat-icon violet"><svg class="icon"><use href="#i-chart"/></svg></div>
+    <div><div class="stat-label">Macro F1-Score</div><div class="stat-value">{{ '%.3f' % m.macro_f1 if m else '—' }}</div>
+      <div class="stat-note">balanced acc. {{ '%.3f' % m.balanced_accuracy if m else '—' }}</div></div></div>
+</div>
+
+<div class="grid g-2 mt">
+  <section class="card">
+    <div class="card-head"><h2>Recent Analysis</h2><span class="spacer"></span>
+      <a class="link" href="{{ url_for('history_page') }}">View all <svg class="icon icon-sm"><use href="#i-right"/></svg></a></div>
+    {% for r in records %}
+    <div class="recent">
+      <img class="thumb" src="{{ url_for('history_file', rid=r.id, name='thumb.jpg') }}" alt="">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:650">{{ r.full_name }} ({{ r.class }})</div>
+        <div class="small muted">Confidence {{ '%.1f' % (r.confidence * 100) }}% · {{ fmt_time(r.created_at) }}</div>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('analysis', rid=r.id) }}">View</a>
+    </div>
+    {% else %}
+    <div class="empty"><svg class="icon"><use href="#i-image"/></svg>
+      <p>No analyses yet.</p><a class="btn btn-primary btn-sm" href="{{ url_for('analyze') }}">Analyse an image</a></div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>About the Project</h2><span class="spacer"></span>
+      <a class="link" href="{{ url_for('about') }}">Learn more <svg class="icon icon-sm"><use href="#i-right"/></svg></a></div>
+    <p class="small"><strong>Deep Learning Based Skin Disease Detection &amp; Personalized Skincare Recommendation System</strong></p>
+    <p class="small muted">M.Tech (AI &amp; DSE) project, IIT Patna. Supervisor: Prof. Rajiv Misra.</p>
+    <dl class="kv mt-s">
+      <dt>Model</dt><dd>{{ model_label }} (ImageNet transfer learning, two-stage fine-tuning)</dd>
+      <dt>Dataset</dt><dd>HAM10000, {{ "{:,}".format(data.dataset.images) if data and data.dataset else '—' }} dermoscopic images</dd>
+      <dt>Evaluation</dt><dd>Lesion-wise 70/15/15 split, independent test set</dd>
+      <dt>Explainability</dt><dd>Grad-CAM heatmaps</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="card mt">
+  <div class="card-head"><h2>How the analysis works</h2></div>
+  <div class="flow">
+    <div class="flow-step"><svg class="icon"><use href="#i-upload"/></svg><div>1. Upload</div><span>dermoscopic JPG/PNG</span></div>
+    <div class="flow-step"><svg class="icon"><use href="#i-user"/></svg><div>2. Skin profile</div><span>5 optional questions</span></div>
+    <div class="flow-step"><svg class="icon"><use href="#i-cpu"/></svg><div>3. {{ model_label }}</div><span>7-class prediction</span></div>
+    <div class="flow-step"><svg class="icon"><use href="#i-eye"/></svg><div>4. Grad-CAM</div><span>regions of attention</span></div>
+    <div class="flow-step"><svg class="icon"><use href="#i-guide"/></svg><div>5. Guidance</div><span>rule-based, with safety rules</span></div>
+  </div>
+</section>
+
+<div class="grid g-3 mt">
+  <a class="card stat" href="{{ url_for('analyze') }}" style="text-decoration:none"><div class="stat-icon teal"><svg class="icon"><use href="#i-scan"/></svg></div>
+    <div><h3>Skin Analysis</h3><div class="small muted">Upload an image and run the model</div></div></a>
+  <a class="card stat" href="{{ url_for('insights_page') }}" style="text-decoration:none"><div class="stat-icon navy"><svg class="icon"><use href="#i-chart"/></svg></div>
+    <div><h3>Model Insights</h3><div class="small muted">Real metrics, confusion matrix, curves</div></div></a>
+  <a class="card stat" href="{{ url_for('guidance') }}" style="text-decoration:none"><div class="stat-icon green"><svg class="icon"><use href="#i-guide"/></svg></div>
+    <div><h3>Personalized Guidance</h3><div class="small muted">Routines and advice from your last analysis</div></div></a>
+</div>
+{% endblock %}

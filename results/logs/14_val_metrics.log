@@ -1,0 +1,32 @@
+2026-11-26 17:14:10.236204: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 17:14:10.236222: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 17:14:10.236226: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795693450.236237  341033 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795693450.236251  341033 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-11-26 17:14:11.802543: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+{"model": "efficientnet", "split": "val", "val_images": 1529, "accuracy": 0.6559843034663179, "balanced_accuracy": 0.6091278140360069, "macro_f1": 0.4955682833952687, "mel_recall": 0.5512820512820513}
+2026-11-26 17:14:22.099223: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 17:14:22.099242: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 17:14:22.099245: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795693462.099255  341251 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795693462.099270  341251 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-11-26 17:14:23.678993: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+{"model": "efficientnet_tuned", "split": "val", "val_images": 1529, "accuracy": 0.7069980379332897, "balanced_accuracy": 0.6863126435135755, "macro_f1": 0.6195605353767454, "mel_recall": 0.6410256410256411}
+2026-11-26 17:14:33.998798: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 17:14:33.998821: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 17:14:33.998825: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795693473.998834  341476 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795693473.998850  341476 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-11-26 17:14:35.277982: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+{"model": "resnet50", "split": "val", "val_images": 1529, "accuracy": 0.6984957488554611, "balanced_accuracy": 0.6376995100077801, "macro_f1": 0.5509913023052001, "mel_recall": 0.6602564102564102}
+2026-11-26 17:14:46.665052: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 17:14:46.665072: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 17:14:46.665076: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795693486.665086  341716 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795693486.665101  341716 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-11-26 17:14:48.047418: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+{"model": "resnet50_tuned", "split": "val", "val_images": 1529, "accuracy": 0.7377370830608241, "balanced_accuracy": 0.6950410174159097, "macro_f1": 0.65142475171539, "mel_recall": 0.7115384615384616}

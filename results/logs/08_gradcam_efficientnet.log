@@ -1,0 +1,16 @@
+2026-11-26 16:48:11.609623: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 16:48:11.609649: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 16:48:11.609653: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795691891.609664  319121 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795691891.609681  319121 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+src/gradcam.py:104: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout()
+    image_id    kind  true  pred   conf  cam_min  cam_max  cam_std
+ISIC_0025924 correct  vasc  vasc 0.9985 0.000000 0.999996 0.211893
+ISIC_0029097 correct    nv    nv 0.9959 0.200781 0.999990 0.141106
+ISIC_0028224 correct akiec akiec 0.9701 0.000000 0.999999 0.258745
+ISIC_0033696   wrong   mel   bcc 0.3580 0.000000 1.000000 0.277946
+ISIC_0030583   wrong   bkl    nv 0.8555 0.066371 0.999999 0.223662
+ISIC_0031131   wrong    nv   bkl 0.6241 0.000000 1.000000 0.224201
+Saved overlays in results/gradcam/efficientnet and grid results/gradcam/efficientnet_gradcam_grid.png

@@ -1,0 +1,5 @@
+04_result_nv_profile_a.png: image=ISIC_0032130 true=nv profile=A -> Melanocytic nevus (nv) | 100.0%
+06_guidance_nv_profile_b.png: image=ISIC_0032130 true=nv profile=B -> Melanocytic nevus (nv) | 100.0%
+07_result_mel.png: image=ISIC_0032586 true=mel profile=A -> Melanoma (mel) | 99.8%
+09_result_low_confidence.png: image=ISIC_0026258 true=mel profile=none -> Melanoma (mel) | 50.0%
+10_error_invalid_file.png: not_an_image.jpg -> Analysis failed: This file is not a valid image.

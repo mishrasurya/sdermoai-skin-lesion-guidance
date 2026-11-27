@@ -1,0 +1,26 @@
+Loading metadata ...
+Images: 10015 | Unique lesions: 7470
+Images per class:
+ dx
+akiec     327
+bcc       514
+bkl      1099
+df        115
+mel      1113
+nv       6705
+vasc      142
+
+Splitting by lesion_id (70/15/15, seed 42) ...
+       train   val  test    all
+dx                             
+akiec    222    57    48    327
+bcc      349    99    66    514
+bkl      770   157   172   1099
+df        92    13    10    115
+mel      771   156   186   1113
+nv      4662  1027  1016   6705
+vasc      93    20    29    142
+TOTAL   6959  1529  1527  10015
+Lesion overlap train-val=0, train-test=0, val-test=0
+
+Saved: split CSVs in data/splits, results/class_distribution.png, split_counts.csv, dataset_summary.json

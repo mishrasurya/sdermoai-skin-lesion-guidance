@@ -1,0 +1,9 @@
+{
+  "model": "resnet50_tuned",
+  "split": "val",
+  "val_images": 1529,
+  "accuracy": 0.7377370830608241,
+  "balanced_accuracy": 0.6950410174159097,
+  "macro_f1": 0.65142475171539,
+  "mel_recall": 0.7115384615384616
+}

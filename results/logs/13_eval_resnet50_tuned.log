@@ -1,0 +1,24 @@
+2026-11-26 17:13:57.079520: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 17:13:57.079540: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 17:13:57.079543: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795693437.079553  340816 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795693437.079568  340816 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-11-26 17:13:58.579235: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+Loading models/resnet50_tuned.keras ...
+              precision    recall  f1-score   support
+
+       akiec     0.5806    0.3750    0.4557        48
+         bcc     0.7170    0.5758    0.6387        66
+         bkl     0.5436    0.7616    0.6344       172
+          df     0.3000    0.6000    0.4000        10
+         mel     0.4062    0.7796    0.5341       186
+          nv     0.9588    0.7559    0.8453      1016
+        vasc     0.8333    0.6897    0.7547        29
+
+    accuracy                         0.7374      1527
+   macro avg     0.6199    0.6482    0.6090      1527
+weighted avg     0.8157    0.7374    0.7579      1527
+
+Accuracy=0.7374  macro-F1=0.6090  macro-recall=0.6482
+Saved: results/resnet50_tuned/metrics.json, report.txt, confusion_matrix.png, test_predictions.csv

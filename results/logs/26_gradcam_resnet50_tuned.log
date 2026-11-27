@@ -1,0 +1,7 @@
+    image_id    kind true pred   conf  cam_min  cam_max  cam_std
+ISIC_0026336 correct vasc vasc 1.0000 0.000000 0.997482 0.203456
+ISIC_0032130 correct   nv   nv 1.0000 0.020266 0.995627 0.173192
+ISIC_0031223 correct  bkl  bkl 1.0000 0.000000 0.999504 0.281983
+ISIC_0032112   wrong   nv  mel 0.4896 0.000000 1.000000 0.235764
+ISIC_0026398   wrong   nv  mel 0.3229 0.000000 1.000000 0.190980
+ISIC_0031677   wrong  bkl  mel 0.5252 0.000000 1.000000 0.210418

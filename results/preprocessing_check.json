@@ -1,0 +1,15 @@
+{
+  "model": "efficientnet_tuned",
+  "test_images_sampled": 300,
+  "sample_seed": 1,
+  "old_app_pillow_resize": {
+    "different_predicted_class": 43,
+    "mean_abs_probability_difference": 0.0298,
+    "accuracy": 0.7567
+  },
+  "current_shared_function": {
+    "different_predicted_class": 0,
+    "max_abs_probability_difference": 0.0
+  },
+  "evaluation_pipeline_accuracy": 0.7233
+}

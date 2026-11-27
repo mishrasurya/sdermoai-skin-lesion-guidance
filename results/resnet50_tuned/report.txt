@@ -1,0 +1,17 @@
+Model: resnet50_tuned
+Test images: 1527
+
+              precision    recall  f1-score   support
+
+       akiec     0.5806    0.3750    0.4557        48
+         bcc     0.7170    0.5758    0.6387        66
+         bkl     0.5436    0.7616    0.6344       172
+          df     0.3000    0.6000    0.4000        10
+         mel     0.4062    0.7796    0.5341       186
+          nv     0.9588    0.7559    0.8453      1016
+        vasc     0.8333    0.6897    0.7547        29
+
+    accuracy                         0.7374      1527
+   macro avg     0.6199    0.6482    0.6090      1527
+weighted avg     0.8157    0.7374    0.7579      1527
+

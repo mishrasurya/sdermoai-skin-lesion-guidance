@@ -1,0 +1,17 @@
+Model: efficientnet_tuned
+Test images: 1527
+
+              precision    recall  f1-score   support
+
+       akiec     0.6061    0.4167    0.4938        48
+         bcc     0.6522    0.6818    0.6667        66
+         bkl     0.4263    0.7907    0.5540       172
+          df     0.2500    0.6000    0.3529        10
+         mel     0.4106    0.6667    0.5082       186
+          nv     0.9656    0.7175    0.8233      1016
+        vasc     0.8400    0.7241    0.7778        29
+
+    accuracy                         0.7079      1527
+   macro avg     0.5930    0.6568    0.5967      1527
+weighted avg     0.8053    0.7079    0.7335      1527
+

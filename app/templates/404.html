@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="card empty">
+  <svg class="icon"><use href="#i-alert"/></svg>
+  <h2>Page not found</h2>
+  <p>This page or analysis does not exist (it may have been deleted from the history).</p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{
+  "model": "efficientnet",
+  "stage1_epochs_run": 11,
+  "stage2_epochs_run": 8,
+  "stage1_time_sec": 312.3,
+  "stage2_time_sec": 255.4,
+  "total_time_sec": 567.7,
+  "params_total": 4058538,
+  "params_trainable_stage1": 8967,
+  "params_trainable_stage2": 1492327,
+  "best_val_loss_stage1": 1.0014698505401611,
+  "best_val_loss_stage2": 0.9148430824279785,
+  "device": "GPU ['/physical_device:GPU:0']",
+  "machine": "macOS-26.5.2-arm64-arm-64bit",
+  "tensorflow": "2.18.1",
+  "train_images": 6959,
+  "val_images": 1529,
+  "class_weights": {
+    "akiec": 4.4781209781209785,
+    "bcc": 2.848546868604175,
+    "bkl": 1.2910946196660482,
+    "df": 10.805900621118013,
+    "mel": 1.289420048174912,
+    "nv": 0.21324385610099897,
+    "vasc": 10.689708141321045
+  },
+  "settings": {
+    "stage1": {
+      "learning_rate": 0.001,
+      "max_epochs": 15
+    },
+    "stage2": {
+      "learning_rate": 1e-05,
+      "max_epochs": 20,
+      "unfreeze_last": 30
+    },
+    "early_stopping_patience": 5,
+    "reduce_lr_patience": 2,
+    "reduce_lr_factor": 0.2
+  },
+  "smoke_test": false
+}

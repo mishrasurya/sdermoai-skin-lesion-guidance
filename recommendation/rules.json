@@ -1,0 +1,322 @@
+{
+  "_note": "Starting rules written for a student research prototype. Medical content must be verified by the student. 'source' stays [INFORMATION REQUIRED] until a credible source is confirmed. Personalization rules only add general text; they never add products/ingredients to HIGH-risk or low-confidence results.",
+  "general_sun_safety": [
+    "Use a broad-spectrum sunscreen (SPF 30 or higher) on exposed skin.",
+    "Avoid strong midday sun and use shade, a hat and covering clothes.",
+    "Do not use tanning beds."
+  ],
+  "low_confidence_message": "Model is not sure. Please consult a dermatologist.",
+  "rules": {
+    "mel": {
+      "class": "mel",
+      "full_name": "Melanoma",
+      "risk": "HIGH",
+      "summary": "The model predicted a pattern similar to melanoma, a serious skin cancer. Please see a dermatologist urgently.",
+      "do": [
+        "Book an appointment with a dermatologist as soon as possible.",
+        "Show the doctor this lesion and any recent change in it."
+      ],
+      "avoid": [
+        "Do not try to treat or remove the lesion at home.",
+        "Do not wait to see if it changes."
+      ],
+      "ingredients": [],
+      "see_doctor_if": [
+        "Now — this prediction needs an urgent specialist check."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "bcc": {
+      "class": "bcc",
+      "full_name": "Basal cell carcinoma",
+      "risk": "HIGH",
+      "summary": "The model predicted a pattern similar to basal cell carcinoma, a common skin cancer. Please see a dermatologist soon.",
+      "do": [
+        "Book an appointment with a dermatologist soon.",
+        "Note how long the spot has been present and whether it bleeds or does not heal."
+      ],
+      "avoid": [
+        "Do not try to treat or remove the lesion at home."
+      ],
+      "ingredients": [],
+      "see_doctor_if": [
+        "Soon — this prediction needs a specialist check."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "akiec": {
+      "class": "akiec",
+      "full_name": "Actinic keratoses / intraepithelial carcinoma",
+      "risk": "HIGH",
+      "summary": "The model predicted a pattern similar to actinic keratosis or intraepithelial carcinoma, which can be pre-cancerous. Please see a dermatologist.",
+      "do": [
+        "Book an appointment with a dermatologist.",
+        "Protect the area from the sun until it is checked."
+      ],
+      "avoid": [
+        "Do not try to treat or remove the lesion at home."
+      ],
+      "ingredients": [],
+      "see_doctor_if": [
+        "Soon — this prediction needs a specialist check."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "bkl": {
+      "class": "bkl",
+      "full_name": "Benign keratosis-like lesions",
+      "risk": "LOW",
+      "summary": "The model output resembles a benign keratosis-like lesion. Such lesions are usually benign, but only a doctor can confirm this; keep monitoring the spot for changes.",
+      "do": [
+        "Protect the skin from the sun.",
+        "Keep the skin moisturised with a gentle, fragrance-free moisturiser.",
+        "Watch the spot for changes in size, colour or shape."
+      ],
+      "avoid": [
+        "Do not scratch, pick or try to remove the spot.",
+        "Avoid harsh scrubs on the area."
+      ],
+      "ingredients": [
+        "Broad-spectrum sunscreen (SPF 30+)",
+        "Gentle fragrance-free moisturiser"
+      ],
+      "see_doctor_if": [
+        "It grows quickly, bleeds, itches or changes colour.",
+        "You are not sure what it is."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "df": {
+      "class": "df",
+      "full_name": "Dermatofibroma",
+      "risk": "LOW",
+      "summary": "The model output resembles a dermatofibroma, which is usually a benign skin growth. This prediction does not confirm the diagnosis; keep monitoring the spot.",
+      "do": [
+        "Watch the spot for changes.",
+        "Protect the skin from the sun."
+      ],
+      "avoid": [
+        "Do not pick, cut or shave over the spot.",
+        "Avoid repeated rubbing or injury to the area."
+      ],
+      "ingredients": [
+        "Broad-spectrum sunscreen (SPF 30+)",
+        "Gentle fragrance-free moisturiser"
+      ],
+      "see_doctor_if": [
+        "It grows, bleeds, becomes painful or changes.",
+        "You are not sure what it is."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "nv": {
+      "class": "nv",
+      "full_name": "Melanocytic nevus (mole)",
+      "risk": "LOW",
+      "summary": "The model output resembles a common mole (melanocytic nevus). This does not confirm that the spot is harmless; monitor it with the ABCDE rule.",
+      "do": [
+        "Check the mole with the ABCDE rule: Asymmetry, Border, Colour, Diameter, Evolving.",
+        "Protect the skin from the sun.",
+        "Take a photo now so you can compare later."
+      ],
+      "avoid": [
+        "Do not scratch or try to remove the mole at home.",
+        "Avoid sunburn and tanning beds."
+      ],
+      "ingredients": [
+        "Broad-spectrum sunscreen (SPF 30+)"
+      ],
+      "see_doctor_if": [
+        "The mole changes in size, shape or colour.",
+        "It bleeds, itches or looks different from your other moles."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    },
+    "vasc": {
+      "class": "vasc",
+      "full_name": "Vascular lesions",
+      "risk": "MODERATE",
+      "summary": "The model output resembles a vascular lesion (a lesion made of blood vessels). These are often benign, but a doctor should check it if it bleeds or grows.",
+      "do": [
+        "Keep the area clean and protected from injury.",
+        "Protect the skin from the sun."
+      ],
+      "avoid": [
+        "Do not pick or scratch the lesion.",
+        "Avoid trauma to the area."
+      ],
+      "ingredients": [
+        "Broad-spectrum sunscreen (SPF 30+)",
+        "Gentle fragrance-free moisturiser"
+      ],
+      "see_doctor_if": [
+        "It bleeds, grows, or changes colour.",
+        "It appears suddenly or there are many new ones."
+      ],
+      "source": "[INFORMATION REQUIRED]"
+    }
+  },
+  "disclaimer": "This application is an academic research prototype intended for educational and research purposes. It does not provide medical diagnosis or replace professional dermatological evaluation.",
+  "profile_options": {
+    "skin_type": {
+      "question": "How does your skin react to strong sun without protection?",
+      "options": {
+        "burns_easily": "Always or usually burns, rarely tans (Fitzpatrick type I-II)",
+        "sometimes_burns": "Sometimes burns, tans gradually (Fitzpatrick type III-IV)",
+        "rarely_burns": "Rarely or never burns (Fitzpatrick type V-VI)"
+      }
+    },
+    "age_group": {
+      "question": "Your age group",
+      "options": {
+        "under_18": "Under 18",
+        "18_40": "18-40",
+        "41_60": "41-60",
+        "over_60": "Over 60"
+      }
+    },
+    "sensitive_skin": {
+      "question": "Is your skin sensitive (easily irritated by products)?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "sun_exposure": {
+      "question": "How much time do you spend outdoors in daylight?",
+      "options": {
+        "low": "Little (mostly indoors)",
+        "moderate": "Some (1-3 hours a day)",
+        "high": "A lot (more than 3 hours a day, or outdoor work)"
+      }
+    },
+    "lesion_changed": {
+      "question": "Has this spot changed recently (size, shape, colour, bleeding or itching)?",
+      "options": {
+        "yes": "Yes",
+        "no": "No",
+        "not_sure": "Not sure"
+      }
+    }
+  },
+  "personalization": {
+    "skin_type": {
+      "burns_easily": {
+        "sun": [
+          "Your skin burns easily: use a broad-spectrum sunscreen with SPF 50 or higher on exposed skin and reapply it every 2 hours outdoors.",
+          "Wear a wide-brimmed hat, sunglasses and clothing that covers the arms and legs in strong sun."
+        ],
+        "note": "Skin that burns easily is more easily damaged by UV light, so regular self-checks of your moles and spots are especially useful."
+      },
+      "sometimes_burns": {
+        "sun": [
+          "Use a broad-spectrum sunscreen with SPF 30 or higher and reapply it after swimming or sweating."
+        ],
+        "note": "Your skin can still burn in strong sun; protect it during the middle of the day."
+      },
+      "rarely_burns": {
+        "sun": [
+          "Even skin that rarely burns can be damaged by UV light; sun protection is still advised during long sun exposure."
+        ],
+        "note": "When you check your skin, include all areas, also the palms, the soles of the feet and the nails."
+      }
+    },
+    "age_group": {
+      "under_18": {
+        "note": "Please talk to a parent or guardian about this result and ask them to help you book a doctor visit if you are worried."
+      },
+      "over_60": {
+        "note": "Regular skin checks by a doctor are especially useful at older ages; consider a yearly skin check."
+      }
+    },
+    "sensitive_skin": {
+      "yes": {
+        "ingredient_swap": {
+          "Broad-spectrum sunscreen (SPF 30+)": "Mineral broad-spectrum sunscreen (zinc oxide or titanium dioxide), fragrance-free, SPF 30+"
+        },
+        "avoid": [
+          "Avoid fragranced products, alcohol-based toners and harsh scrubs or exfoliating acids on this area."
+        ],
+        "note": "Because your skin is sensitive, choose fragrance-free products and test any new product on a small area of skin first.",
+        "product_related": true
+      }
+    },
+    "sun_exposure": {
+      "high": {
+        "sun": [
+          "You spend a lot of time outdoors: reapply sunscreen every 2 hours, use shade around midday and wear UV-protective clothing."
+        ]
+      },
+      "moderate": {
+        "sun": [
+          "Apply sunscreen before going out and avoid the strongest midday sun when possible."
+        ]
+      }
+    },
+    "lesion_changed": {
+      "yes": {
+        "referral": "You said the spot has changed recently. Change is a warning sign (the E for Evolving in the ABCDE rule). Please see a doctor soon, whatever the predicted class."
+      },
+      "not_sure": {
+        "note": "Take a clear photo of the spot now and compare it with a new photo after a few weeks. See a doctor if you notice any change."
+      }
+    },
+    "source": "[INFORMATION REQUIRED]"
+  },
+  "benign_notice": "A prediction of a usually benign lesion type does not confirm that this lesion is harmless. Classification confidence is the model's probability, not medical certainty.",
+  "warning_signs": [
+    "The spot changes in size, shape or colour.",
+    "It bleeds, itches, hurts or does not heal.",
+    "It looks different from your other moles or spots.",
+    "A new spot appears and keeps growing."
+  ],
+  "routines": {
+    "general": {
+      "morning": [
+        "Wash the face and body gently with lukewarm water and a mild cleanser.",
+        "Apply a gentle moisturiser if your skin feels dry.",
+        "Apply a broad-spectrum sunscreen (SPF 30 or higher) to exposed skin."
+      ],
+      "evening": [
+        "Cleanse gently to remove sunscreen, sweat and dirt.",
+        "Apply a gentle, fragrance-free moisturiser.",
+        "Look at the spot in good light once a week and compare it with an earlier photo."
+      ]
+    },
+    "referral": {
+      "morning": [
+        "Protect the area from the sun with clothing or a broad-spectrum sunscreen (SPF 30 or higher) around it."
+      ],
+      "evening": [
+        "Do not apply creams, scrubs or home remedies to the spot until a doctor has checked it.",
+        "Note any change (size, colour, bleeding, itching) to tell the doctor."
+      ]
+    },
+    "profile": {
+      "sensitive_skin": {
+        "yes": {
+          "morning": [
+            "Use fragrance-free products and a mineral sunscreen (zinc oxide or titanium dioxide)."
+          ],
+          "evening": [
+            "Avoid exfoliating acids and scrubs; test any new product on a small area first."
+          ]
+        }
+      },
+      "skin_type": {
+        "burns_easily": {
+          "morning": [
+            "Your skin burns easily: choose SPF 50 or higher and reapply every 2 hours outdoors."
+          ]
+        }
+      },
+      "sun_exposure": {
+        "high": {
+          "morning": [
+            "Carry sunscreen and reapply it every 2 hours when you are outdoors."
+          ]
+        }
+      }
+    }
+  }
+}

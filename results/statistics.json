@@ -1,0 +1,106 @@
+{
+  "method": "lesion-level bootstrap, 2000 resamples, seed 42; exact McNemar test",
+  "test_images": 1527,
+  "test_lesions": 1121,
+  "difference": "resnet50_tuned minus efficientnet_tuned",
+  "efficientnet_tuned": {
+    "accuracy": {
+      "value": 0.7079,
+      "ci95": [
+        0.6817,
+        0.7361
+      ]
+    },
+    "balanced_accuracy": {
+      "value": 0.6568,
+      "ci95": [
+        0.5818,
+        0.7312
+      ]
+    },
+    "macro_f1": {
+      "value": 0.5967,
+      "ci95": [
+        0.5338,
+        0.647
+      ]
+    },
+    "mel_recall": {
+      "value": 0.6667,
+      "ci95": [
+        0.5799,
+        0.75
+      ]
+    }
+  },
+  "resnet50_tuned": {
+    "accuracy": {
+      "value": 0.7374,
+      "ci95": [
+        0.7098,
+        0.7653
+      ]
+    },
+    "balanced_accuracy": {
+      "value": 0.6482,
+      "ci95": [
+        0.5724,
+        0.7174
+      ]
+    },
+    "macro_f1": {
+      "value": 0.609,
+      "ci95": [
+        0.5419,
+        0.6598
+      ]
+    },
+    "mel_recall": {
+      "value": 0.7796,
+      "ci95": [
+        0.6994,
+        0.8526
+      ]
+    }
+  },
+  "difference_ci95": {
+    "accuracy": {
+      "value": 0.0295,
+      "ci95": [
+        0.0083,
+        0.05
+      ]
+    },
+    "balanced_accuracy": {
+      "value": -0.0086,
+      "ci95": [
+        -0.1284,
+        0.1002
+      ]
+    },
+    "macro_f1": {
+      "value": 0.0123,
+      "ci95": [
+        -0.0474,
+        0.074
+      ]
+    },
+    "mel_recall": {
+      "value": 0.1129,
+      "ci95": [
+        0.0421,
+        0.1875
+      ]
+    }
+  },
+  "mcnemar": {
+    "only_efficientnet_tuned_correct": 93,
+    "only_resnet50_tuned_correct": 138,
+    "p_value": 0.0037
+  },
+  "mcnemar_melanoma": {
+    "only_efficientnet_tuned_found": 9,
+    "only_resnet50_tuned_found": 30,
+    "p_value": 0.00107
+  }
+}

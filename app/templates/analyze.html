@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Skin Analysis{% endblock %}
+{% block heading %}Skin Analysis{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="1"><span class="step-num">1</span>Upload Image</div><div class="step-line"></div>
+    <div class="step" data-step="2"><span class="step-num">2</span>Skin Profile</div><div class="step-line"></div>
+    <div class="step" data-step="3"><span class="step-num">3</span>Analyze</div><div class="step-line"></div>
+    <div class="step" data-step="4"><span class="step-num">4</span>Results</div>
+  </div>
+
+  <form id="analysis-form" novalidate>
+    <!-- step 1 -->
+    <section data-panel="1">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) 300px">
+        <div>
+          <label class="dropzone" id="dropzone" tabindex="0">
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+            <svg class="icon"><use href="#i-upload"/></svg>
+            <h3>Drag &amp; drop your skin image here</h3>
+            <p class="muted small">or</p>
+            <span class="btn btn-primary btn-sm">Browse files</span>
+            <p class="small muted mt-s">Supported formats: JPG, JPEG, PNG · Max size: {{ max_mb }} MB</p>
+          </label>
+          <div class="preview" id="preview" hidden>
+            <img id="preview-img" alt="Selected image">
+            <div>
+              <div id="file-name" style="font-weight:650"></div>
+              <div id="file-size" class="small muted"></div>
+              <div class="row mt-s">
+                <button type="button" class="btn btn-ghost btn-sm" id="replace-btn"><svg class="icon icon-sm"><use href="#i-image"/></svg>Choose another image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="card" style="box-shadow:none;background:#f8fbfd">
+          <h3 class="row"><svg class="icon" style="color:var(--teal-2)"><use href="#i-shield"/></svg>Upload guidelines</h3>
+          <ul class="list-check mt-s">
+            <li class="ok"><svg class="icon"><use href="#i-check"/></svg>Prefer dermoscopic images (the model was trained on them)</li>
+            <li class="ok"><svg class="icon"><use href="#i-check"/></svg>Lesion centred, in focus, well lit</li>
+            <li class="ok"><svg class="icon"><use href="#i-check"/></svg>One lesion per image</li>
+            <li class="no"><svg class="icon"><use href="#i-x"/></svg>Avoid blurry, dark or heavily filtered photos</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="alert alert-info mt"><svg class="icon"><use href="#i-info"/></svg><span>{{ notice }}</span></div>
+      <p class="error-msg alert alert-danger mt" id="error-1" hidden></p>
+    </section>
+
+    <!-- step 2 -->
+    <section data-panel="2" hidden>
+      <div class="selected-file" id="selected-file">
+        <img id="selected-thumb" alt="Selected image">
+        <div style="flex:1;min-width:0">
+          <div class="small muted">Selected image</div>
+          <div id="selected-name" style="font-weight:650;overflow-wrap:anywhere"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="change-btn"><svg class="icon icon-sm"><use href="#i-image"/></svg>Change image</button>
+      </div>
+      <h2 class="mt">Skin profile <span class="badge">Optional</span></h2>
+      <p class="muted small mt-s">These answers only personalize the skincare guidance. They are <strong>not</strong> inputs to the
+        {{ model_label }} model and do not change the prediction. Choose "Prefer not to say" to skip a question.</p>
+      <div class="form-grid mt">
+        {% for key, q in profile_options.items() %}
+        <div class="field">
+          <label for="{{ key }}">{{ q.question }}<span class="opt">optional</span></label>
+          <select id="{{ key }}" name="{{ key }}">
+            <option value="">Prefer not to say</option>
+            {% for val, text in q.options.items() %}<option value="{{ val }}">{{ text }}</option>{% endfor %}
+          </select>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- step 3 -->
+    <section data-panel="3" hidden>
+      <div class="analyzing" id="analyzing">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Analysing the image</h2>
+        <p class="muted">The {{ model_label }} model is classifying the image and computing the Grad-CAM heatmap.
+          This usually takes a few seconds.</p>
+      </div>
+      <p class="alert alert-danger" id="error-3" hidden></p>
+    </section>
+
+    <div class="wizard-actions">
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="back-btn" hidden><svg class="icon icon-sm"><use href="#i-left"/></svg>Back</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn" hidden><svg class="icon icon-sm"><use href="#i-trash"/></svg>Start over</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="next-btn" disabled>Next: Skin Profile <svg class="icon icon-sm"><use href="#i-right"/></svg></button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.MAX_MB = {{ max_mb }};</script>
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+{% endblock %}

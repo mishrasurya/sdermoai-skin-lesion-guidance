@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Personalized Guidance{% endblock %}
+{% block heading %}Personalized Guidance{% endblock %}
+{% block content %}
+{% if not r %}
+<div class="card empty">
+  <svg class="icon"><use href="#i-guide"/></svg>
+  <h2>No guidance yet</h2>
+  <p>Guidance is created from an analysis. Run a skin analysis first.</p>
+  <a class="btn btn-primary" href="{{ url_for('analyze') }}">Start New Analysis</a>
+</div>
+{% else %}
+{% set rec = r.recommendation %}
+<div class="row" style="justify-content:space-between">
+  <a class="link" href="{{ url_for('analysis', rid=r.id) }}"><svg class="icon icon-sm"><use href="#i-left"/></svg>Back to results</a>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('analyze') }}"><svg class="icon icon-sm"><use href="#i-upload"/></svg>Analyze another image</a>
+</div>
+<div class="row mt-s" style="align-items:flex-start;justify-content:space-between">
+  <div>
+    <h1>Personalized Skincare Guidance</h1>
+    <p class="muted small">Based on the analysis of {{ fmt_time(r.created_at) }}: {{ r.full_name }} ({{ r.class }}),
+      classification confidence {{ '%.1f' % (r.confidence * 100) }}%.</p>
+  </div>
+  <span class="badge {{ 'badge-danger' if rec.referral_advised else 'badge-teal' }}">{{ rec.category_label }}</span>
+</div>
+
+<section class="mt">
+  {% if rec.referral_advised %}
+  <div class="alert alert-danger"><svg class="icon"><use href="#i-steth"/></svg>
+    <div><strong>Medical assessment: please see a dermatologist</strong>{{ rec.summary }}
+      Skincare products are not suggested for this result; only sun protection and hands-off care are shown below.</div></div>
+  {% else %}
+  <div class="alert alert-warn"><svg class="icon"><use href="#i-alert"/></svg>
+    <div><strong>Medical assessment</strong>{{ rec.benign_notice }}</div></div>
+  {% endif %}
+</section>
+
+<div class="grid g-3 mt">
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:#d97706"><use href="#i-bulb"/></svg>Key insights</h3>
+    <p class="small">{{ rec.summary }}</p>
+    {% if rec.personal_notes %}
+    <ul class="list-check mt-s">{% for n in rec.personal_notes %}<li class="ok"><svg class="icon"><use href="#i-check"/></svg>{{ n }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="mt-s small muted">Answers that influenced this guidance:</div>
+    <div class="chips mt-s">
+      {% for k, v in rec.profile_used.items() %}<span class="chip">{{ options.get(k, {}).get('options', {}).get(v, v) }}</span>
+      {% else %}<span class="chip">none — no profile given</span>{% endfor %}
+    </div>
+  </section>
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:#d97706"><use href="#i-sun"/></svg>Morning routine</h3>
+    <ul class="list-check">{% for s in rec.routine.morning %}<li class="sun"><svg class="icon"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+  </section>
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:#6d5bd0"><use href="#i-moon"/></svg>Evening routine</h3>
+    <ul class="list-check">{% for s in rec.routine.evening %}<li class="moon"><svg class="icon"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:var(--green)"><use href="#i-check"/></svg>Do's</h3>
+    <ul class="list-check">{% for s in rec.do %}<li class="ok"><svg class="icon"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+  </section>
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:var(--danger)"><use href="#i-x"/></svg>Avoid</h3>
+    <ul class="list-check">{% for s in rec.avoid %}<li class="no"><svg class="icon"><use href="#i-x"/></svg>{{ s }}</li>{% endfor %}</ul>
+  </section>
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:var(--teal-2)"><use href="#i-layers"/></svg>General skincare</h3>
+    {% if rec.ingredients %}
+    <ul class="list-check">{% for s in rec.ingredients %}<li class="ok"><svg class="icon"><use href="#i-check"/></svg>{{ s }}</li>{% endfor %}</ul>
+    <p class="small muted mt-s">General skin-care items only — not a treatment for any condition.</p>
+    {% else %}
+    <p class="small">No skincare products are suggested for this result. Please have the spot checked by a dermatologist first.</p>
+    {% endif %}
+  </section>
+
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:#d97706"><use href="#i-shield"/></svg>Skin safety</h3>
+    <ul class="list-check">{% for s in rec.sun_safety or [] %}<li class="sun"><svg class="icon"><use href="#i-sun"/></svg>{{ s }}</li>
+      {% else %}<li class="sun"><svg class="icon"><use href="#i-sun"/></svg>Protect your skin from strong sun and avoid sunburn.</li>{% endfor %}</ul>
+  </section>
+  <section class="card g-card">
+    <h3><svg class="icon" style="color:var(--info)"><use href="#i-steth"/></svg>When to consult a dermatologist</h3>
+    <ul class="list-check">
+      {% for s in rec.see_doctor_if %}<li class="doc"><svg class="icon"><use href="#i-alert"/></svg>{{ s }}</li>{% endfor %}
+      {% for s in rec.warning_signs if s not in rec.see_doctor_if %}<li class="doc"><svg class="icon"><use href="#i-alert"/></svg>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card g-card highlight">
+    <h3><svg class="icon" style="color:var(--teal-2)"><use href="#i-shield"/></svg>Your skin health matters</h3>
+    <p class="small">Regular self-checks, sun protection and a doctor visit when something changes are the most useful steps.
+      This guidance is general and rule-based; it is not medical advice.</p>
+    <p class="small muted">Advice source: rules written for this prototype; the medical sources are still being verified.</p>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

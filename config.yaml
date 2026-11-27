@@ -1,0 +1,64 @@
+seed: 42
+
+# paths are relative to the project root
+paths:
+  metadata_csv: data/metadata/HAM10000_metadata.csv
+  images_dir: data/raw
+  splits_dir: data/splits
+  models_dir: models
+  results_dir: results
+  rules_json: recommendation/rules.json
+  history_dir: app_data/history   # local analysis history (images + records), never uploaded
+
+# label index = position in this list
+classes: [akiec, bcc, bkl, df, mel, nv, vasc]
+
+class_names:
+  akiec: Actinic keratoses / intraepithelial carcinoma
+  bcc: Basal cell carcinoma
+  bkl: Benign keratosis-like lesions
+  df: Dermatofibroma
+  mel: Melanoma
+  nv: Melanocytic nevus
+  vasc: Vascular lesions
+
+split:
+  val_fraction: 0.15
+  test_fraction: 0.15
+
+image:
+  size: 224
+  batch_size: 32
+  augment:  # training split only
+    flip: horizontal_and_vertical
+    rotation: 0.2
+    zoom: 0.1
+
+model:
+  dropout: 0.2
+
+training:
+  stage1:  # backbone frozen
+    learning_rate: 0.001
+    max_epochs: 15
+  stage2:  # planned fine-tuning (baseline runs)
+    learning_rate: 0.00001
+    max_epochs: 20
+    unfreeze_last: 30
+  stage2_tuned:  # stronger fine-tuning ("tuned" runs)
+    learning_rate: 0.0001
+    max_epochs: 25
+    unfreeze_last: 100
+    early_stopping_patience: 6
+    reduce_lr_patience: 3
+  early_stopping_patience: 5
+  reduce_lr_patience: 2
+  reduce_lr_factor: 0.2
+
+recommendation:
+  min_confidence: 0.60
+  high_risk_classes: [mel, bcc, akiec]
+
+app:
+  max_upload_mb: 5
+  model_file: models/resnet50_tuned.keras  # chosen on validation balanced accuracy and melanoma recall

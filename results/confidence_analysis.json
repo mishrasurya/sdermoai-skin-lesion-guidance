@@ -1,0 +1,55 @@
+{
+  "threshold": 0.6,
+  "efficientnet_tuned": {
+    "test_images": 1527,
+    "below_threshold_n": 357,
+    "below_threshold_share": 0.2338,
+    "accuracy_below_threshold": 0.4146,
+    "accuracy_at_or_above_threshold": 0.7974,
+    "nv_predicted_as_mel": 141,
+    "bkl_predicted_as_mel": 22,
+    "mel_predicted_as_nv": 19,
+    "mel_predicted_as_bkl": 36,
+    "total_predicted_mel": 302,
+    "true_mel": 186
+  },
+  "resnet50_tuned": {
+    "test_images": 1527,
+    "below_threshold_n": 290,
+    "below_threshold_share": 0.1899,
+    "accuracy_below_threshold": 0.431,
+    "accuracy_at_or_above_threshold": 0.8092,
+    "nv_predicted_as_mel": 165,
+    "bkl_predicted_as_mel": 28,
+    "mel_predicted_as_nv": 16,
+    "mel_predicted_as_bkl": 21,
+    "total_predicted_mel": 357,
+    "true_mel": 186
+  },
+  "efficientnet": {
+    "test_images": 1527,
+    "below_threshold_n": 661,
+    "below_threshold_share": 0.4329,
+    "accuracy_below_threshold": 0.4811,
+    "accuracy_at_or_above_threshold": 0.806,
+    "nv_predicted_as_mel": 179,
+    "bkl_predicted_as_mel": 53,
+    "mel_predicted_as_nv": 29,
+    "mel_predicted_as_bkl": 21,
+    "total_predicted_mel": 377,
+    "true_mel": 186
+  },
+  "resnet50": {
+    "test_images": 1527,
+    "below_threshold_n": 298,
+    "below_threshold_share": 0.1952,
+    "accuracy_below_threshold": 0.3893,
+    "accuracy_at_or_above_threshold": 0.7665,
+    "nv_predicted_as_mel": 161,
+    "bkl_predicted_as_mel": 29,
+    "mel_predicted_as_nv": 19,
+    "mel_predicted_as_bkl": 25,
+    "total_predicted_mel": 334,
+    "true_mel": 186
+  }
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Analysis History{% endblock %}
+{% block heading %}Analysis History{% endblock %}
+{% block content %}
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+  <div>
+    <h1>Analysis History</h1>
+    <p class="muted small">Your past analyses. Images and profile answers are stored only on this computer
+      (<span class="mono">app_data/history</span>) and are never uploaded anywhere.</p>
+  </div>
+  {% if records %}
+  <form method="post" action="{{ url_for('history_clear') }}" onsubmit="return confirm('Delete all saved analyses and their images?')">
+    <button class="btn btn-danger"><svg class="icon icon-sm"><use href="#i-trash"/></svg>Clear history</button>
+  </form>
+  {% endif %}
+</div>
+
+<section class="card mt" style="padding:0">
+  {% if records %}
+  <div class="table-wrap" style="border:0">
+    <table class="table">
+      <thead><tr><th>Image</th><th>Prediction</th><th class="num">Confidence</th><th>Guidance</th><th>Date &amp; time</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for r in records %}
+        <tr>
+          <td><img class="thumb" src="{{ url_for('history_file', rid=r.id, name='thumb.jpg') }}" alt=""></td>
+          <td><strong>{{ r.full_name }}</strong> <span class="muted">({{ r.class }})</span></td>
+          <td class="num">{{ '%.1f' % (r.confidence * 100) }}%</td>
+          <td><span class="badge {{ 'badge-danger' if r.recommendation.referral_advised else 'badge-teal' }}">{{ r.recommendation.category_label }}</span></td>
+          <td class="small">{{ fmt_time(r.created_at) }}</td>
+          <td>
+            <div class="row" style="flex-wrap:nowrap">
+              <a class="btn btn-primary btn-sm" href="{{ url_for('analysis', rid=r.id) }}">View details</a>
+              <form method="post" action="{{ url_for('history_delete', rid=r.id) }}" onsubmit="return confirm('Delete this analysis?')">
+                <button class="btn btn-danger btn-sm" aria-label="Delete"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><svg class="icon"><use href="#i-clock"/></svg>
+    <h2>No saved analyses</h2>
+    <p>Every analysis you run is listed here.</p>
+    <a class="btn btn-primary" href="{{ url_for('analyze') }}">Start New Analysis</a></div>
+  {% endif %}
+</section>
+{% endblock %}

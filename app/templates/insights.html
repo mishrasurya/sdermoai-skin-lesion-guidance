@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% block title %}Model Insights{% endblock %}
+{% block heading %}Model Insights{% endblock %}
+{% block content %}
+{% if not data %}
+<div class="card empty"><svg class="icon"><use href="#i-chart"/></svg><h2>No evaluation results found</h2>
+  <p>Run the experiments (README) to create the files in <span class="mono">results/</span>.</p></div>
+{% else %}
+{% set m = data.metrics %}{% set st = data.stats.get(data.run, {}) %}{% set info = data.info %}
+<h1>Model Performance — {{ data.label }}</h1>
+<p class="muted small">All numbers are read from the evaluation files in <span class="mono">results/</span>.
+  Test set: {{ m.test_images }} images from {{ data.stats.get('test_lesions', '—') }} lesions that were never used for training,
+  early stopping or model selection.</p>
+
+<div class="tabs mt" role="tablist" id="tabs">
+  {% for key, label in [('overview','Overview'), ('arch','Architecture & Training'), ('classes','Class-wise'), ('cm','Confusion Matrix'),
+                        ('curves','Training Curves'), ('data','Dataset'), ('compare','Model Comparison'), ('xai','Explainable AI'),
+                        ('limits','Limitations')] %}
+  <button type="button" data-tab="{{ key }}" class="{{ 'on' if loop.first }}">{{ label }}</button>
+  {% endfor %}
+</div>
+
+<!-- overview -->
+<div class="tab-panel" data-panel="overview">
+  <div class="grid g-3">
+    {% for key, label in [('accuracy','Accuracy'), ('balanced_accuracy','Balanced accuracy (macro recall)'), ('macro_f1','Macro F1-score'),
+                          ('mel_recall','Melanoma recall')] %}
+    {% set item = st.get(key) %}
+    <div class="card metric">
+      <div class="v">{{ '%.3f' % (item.value if item else (m.per_class.mel.recall if key == 'mel_recall' else m[key])) }}</div>
+      <div class="l">{{ label }}</div>
+      {% if item %}<div class="ci">95% CI {{ '%.3f' % item.ci95[0] }} – {{ '%.3f' % item.ci95[1] }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="card metric"><div class="v">{{ '%.3f' % m.macro_precision }}</div><div class="l">Macro precision</div></div>
+    <div class="card metric"><div class="v">{{ '%.3f' % m.weighted_f1 }}</div><div class="l">Weighted F1-score</div></div>
+  </div>
+  <div class="grid g-2 mt">
+    <div class="card">
+      <h3>How to read these numbers</h3>
+      <p class="small mt-s">HAM10000 is strongly imbalanced (about two thirds of the images are melanocytic nevi). A model that always
+        predicted "nv" would reach high accuracy but a balanced accuracy of only 0.143, so balanced accuracy, macro F1 and the
+        class-wise recall are the more meaningful measures. Recall — especially melanoma recall — was defined as the most important metric.</p>
+      <p class="small muted">Confidence intervals: lesion-level bootstrap with 2,000 resamples (<span class="mono">results/statistics.json</span>).</p>
+    </div>
+    <div class="card">
+      <h3>Evaluation protocol</h3>
+      <ul class="list-check mt-s">
+        <li class="ok"><svg class="icon"><use href="#i-check"/></svg><span>Lesion-wise 70/15/15 split (GroupShuffleSplit on <span class="mono">lesion_id</span>): no lesion appears in two splits (automated test).</span></li>
+        <li class="ok"><svg class="icon"><use href="#i-check"/></svg>Independent test set, used once for the final metrics.</li>
+        <li class="ok"><svg class="icon"><use href="#i-check"/></svg>Model choice made on the validation set only.</li>
+        <li class="no"><svg class="icon"><use href="#i-alert"/></svg>HAM10000 has no patient ID, so leakage between different lesions of the same patient cannot be ruled out.</li>
+      </ul>
+    </div>
+  </div>
+  {% if data.conf %}
+  <div class="card mt">
+    <h3>Confidence and the 0.60 safety threshold</h3>
+    <p class="small mt-s">{{ data.conf.below_threshold_n }} of {{ data.conf.test_images }} test predictions
+      ({{ '%.1f' % (data.conf.below_threshold_share * 100) }}%) have a confidence below 0.60. Only
+      {{ '%.1f' % (data.conf.accuracy_below_threshold * 100) }}% of these are correct, against
+      {{ '%.1f' % (data.conf.accuracy_at_or_above_threshold * 100) }}% above the threshold — the app therefore shows
+      "Model is not sure" and gives a referral for them.</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- architecture -->
+<div class="tab-panel" data-panel="arch" hidden>
+  <div class="card">
+    <h3>Model architecture</h3>
+    <div class="arch mt-s">
+      <div><b>Input</b>224 × 224 × 3 RGB</div>
+      <div><b>Preprocessing</b>{{ 'resnet50.preprocess_input (BGR, ImageNet mean)' if 'resnet' in data.run else 'built-in rescaling' }}</div>
+      <div><b>Backbone</b>{{ 'ResNet-50, ImageNet weights' if 'resnet' in data.run else 'EfficientNetB0, ImageNet weights' }}</div>
+      <div><b>Global average pooling</b>{{ '2048' if 'resnet' in data.run else '1280' }} features</div>
+      <div><b>Dropout</b>rate 0.2</div>
+      <div><b>Dense + softmax</b>7 classes</div>
+    </div>
+  </div>
+  <div class="grid g-2 mt">
+    <div class="card">
+      <h3>Training configuration</h3>
+      <dl class="kv mt-s">
+        <dt>Stage 1</dt><dd>backbone frozen, Adam lr {{ info.settings.stage1.learning_rate }}, {{ info.stage1_epochs_run }} epochs run</dd>
+        <dt>Stage 2</dt><dd>last {{ info.settings.stage2.unfreeze_last }} layers unfrozen (BatchNorm frozen), Adam lr {{ info.settings.stage2.learning_rate }}, {{ info.stage2_epochs_run }} epochs run</dd>
+        <dt>Loss</dt><dd>sparse categorical cross-entropy with balanced class weights</dd>
+        <dt>Batch size</dt><dd>32</dd>
+        <dt>Augmentation</dt><dd>random flips, rotation (±0.2 turn), zoom (±10%) — training images only</dd>
+        <dt>Callbacks</dt><dd>best-val-loss checkpoint, early stopping, learning-rate reduction</dd>
+        <dt>Parameters</dt><dd>{{ "{:,}".format(info.params_total) }} total, {{ "{:,}".format(info.params_trainable_stage2) }} trainable in stage 2</dd>
+        <dt>Training time</dt><dd>{{ '%.1f' % (info.total_time_sec / 60) }} min on {{ 'Apple M3 Pro GPU (tensorflow-metal)' if 'GPU' in info.device else info.device }}</dd>
+        <dt>Framework</dt><dd>TensorFlow {{ info.tensorflow }}</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Transfer learning approach</h3>
+      <p class="small mt-s">The ImageNet-pretrained backbone is reused. In stage 1 only the new classification head is trained;
+        in stage 2 the last layers of the backbone are fine-tuned with a small learning rate. A planned (30 layers, lr 1e-5) and a
+        stronger (100 layers, lr 1e-4) fine-tuning setting were compared; the stronger one was selected on the validation set
+        (validation balanced accuracy {{ '%.3f' % data.val.balanced_accuracy if data.val else '—' }}).</p>
+      <p class="small muted">Classes: akiec, bcc, bkl, df, mel, nv, vasc (label index 0–6, alphabetical).</p>
+    </div>
+  </div>
+</div>
+
+<!-- class-wise -->
+<div class="tab-panel" data-panel="classes" hidden>
+  <div class="card" style="padding:0">
+    <div class="table-wrap" style="border:0">
+      <table class="table">
+        <thead><tr><th>Class</th><th class="num">Precision</th><th class="num">Recall</th><th style="width:28%">Recall</th><th class="num">F1</th><th class="num">Test images</th></tr></thead>
+        <tbody>
+        {% for c in data.per_class %}
+          <tr><td><strong>{{ c.code }}</strong> <span class="muted small">{{ c.name }}</span></td>
+            <td class="num">{{ '%.3f' % c.precision }}</td><td class="num">{{ '%.3f' % c.recall }}</td>
+            <td><div class="prob-bar"><span style="width:{{ '%.1f' % (c.recall * 100) }}%"></span></div></td>
+            <td class="num">{{ '%.3f' % c.f1 }}</td><td class="num">{{ c.support }}</td></tr>
+        {% endfor %}
+          <tr><td><strong>Macro average</strong></td><td class="num">{{ '%.3f' % m.macro_precision }}</td><td class="num">{{ '%.3f' % m.macro_recall }}</td>
+            <td></td><td class="num">{{ '%.3f' % m.macro_f1 }}</td><td class="num">{{ m.test_images }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="small muted mt-s">df and vasc have only 10 and 29 test images; one prediction more or less changes their recall noticeably.</p>
+</div>
+
+<!-- confusion matrix -->
+<div class="tab-panel" data-panel="cm" hidden>
+  <div class="card">
+    <h3>Confusion matrix (test set)</h3>
+    <p class="small muted">Rows: true class · columns: predicted class · colour: share of the row (= recall on the diagonal) · number: image count.</p>
+    <div style="overflow-x:auto" class="mt-s">
+      <table class="cm">
+        <tr><th></th>{% for row in data.matrix %}<th>{{ row.label }}</th>{% endfor %}</tr>
+        {% for row in data.matrix %}
+        <tr><th>{{ row.label }}</th>
+          {% for cell in row.cells %}
+          <td style="background: rgba({{ '15,155,142' if cell.diag else '22,58,99' }}, {{ '%.3f' % (0.06 + cell.rate * 0.94) }}); color: {{ '#fff' if cell.rate > 0.45 else '#15233a' }}">
+            {{ cell.count }}<span>{{ '%.0f' % (cell.rate * 100) }}%</span></td>
+          {% endfor %}</tr>
+        {% endfor %}
+      </table>
+    </div>
+    <p class="small mt">The most frequent error is benign nevi predicted as melanoma, which keeps melanoma precision low
+      ({{ '%.2f' % m.per_class.mel.precision }}) while melanoma recall is {{ '%.2f' % m.per_class.mel.recall }}.
+      For a screening tool, a false alarm is less harmful than a missed melanoma.</p>
+  </div>
+</div>
+
+<!-- curves -->
+<div class="tab-panel" data-panel="curves" hidden>
+  <div class="grid g-2">
+    <div class="card"><div class="card-head"><h3>Accuracy</h3><span class="spacer"></span>
+      <span class="legend"><span><i style="background:#0f9b8e"></i>train</span><span><i style="background:#1e3a5f"></i>validation</span></span></div>
+      {{ data.curves.accuracy|safe }}</div>
+    <div class="card"><div class="card-head"><h3>Loss</h3><span class="spacer"></span>
+      <span class="legend"><span><i style="background:#0f9b8e"></i>train</span><span><i style="background:#1e3a5f"></i>validation</span></span></div>
+      {{ data.curves.loss|safe }}</div>
+  </div>
+  <p class="small muted mt-s">x-axis: epoch. The dashed line marks the start of stage 2 (fine-tuning); stage 1 of the tuned run is
+    reused from the baseline run. The growing gap between training and validation curves in stage 2 shows overfitting, which early
+    stopping limits.</p>
+</div>
+
+<!-- dataset -->
+<div class="tab-panel" data-panel="data" hidden>
+  <div class="grid g-2">
+    <div class="card">
+      <h3>HAM10000</h3>
+      <p class="small mt-s">{{ "{:,}".format(data.dataset.images) }} dermoscopic images of {{ "{:,}".format(data.dataset.unique_lesions) }}
+        lesions in 7 categories (Tschandl et al., 2018; Harvard Dataverse doi:10.7910/DVN/DBW86T).</p>
+      <h3 class="mt">Images per class</h3>
+      {% for c in data.class_counts %}
+      <div class="hbar"><strong>{{ c.code }}</strong><div class="bar"><span style="width:{{ '%.1f' % (c.share * 100) }}%"></span></div>
+        <span class="num small">{{ "{:,}".format(c.count) }}</span></div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h3>Lesion-wise split</h3>
+      <div class="row mt">
+        <div class="donut" style="background: conic-gradient({% for d in data.donut %}{{ d.colour }} {{ '%.2f' % (d.from * 100) }}% {{ '%.2f' % (d.to * 100) }}%{{ ',' if not loop.last }}{% endfor %})"></div>
+        <div>
+          {% for d in data.donut %}
+          <div class="small" style="margin:6px 0"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:{{ d.colour }};margin-right:8px"></i>
+            <strong>{{ d.name|capitalize }}</strong> {{ "{:,}".format(d.count) }} images ({{ '%.1f' % (d.share * 100) }}%)</div>
+          {% endfor %}
+          <div class="small muted">lesions: {{ data.dataset.split_lesions.train }} / {{ data.dataset.split_lesions.val }} / {{ data.dataset.split_lesions.test }}</div>
+        </div>
+      </div>
+      <h3 class="mt">Preprocessing</h3>
+      <p class="small mt-s">JPEG decoding and resizing to 224 × 224 with TensorFlow; pixel values 0–255 then the backbone's own
+        preprocessing. The web app uses the identical function, verified by automated tests. Imbalance is handled with balanced class weights.</p>
+    </div>
+  </div>
+</div>
+
+<!-- comparison -->
+<div class="tab-panel" data-panel="compare" hidden>
+  <div class="card" style="padding:0">
+    <div class="table-wrap" style="border:0">
+      <table class="table">
+        <thead><tr><th>Run</th><th class="num">Val. bal. acc.</th><th class="num">Accuracy</th><th class="num">Bal. acc.</th><th class="num">Macro F1</th>
+          <th class="num">Mel. recall</th><th class="num">Parameters</th><th class="num">Time (min)</th><th></th></tr></thead>
+        <tbody>
+        {% for c in data.comparison %}
+          <tr><td>{{ c.label }}</td><td class="num">{{ c.val_balanced_accuracy }}</td><td class="num">{{ c.accuracy }}</td>
+            <td class="num">{{ c.balanced_accuracy }}</td><td class="num">{{ c.macro_f1 }}</td><td class="num">{{ c.mel_recall }}</td>
+            <td class="num">{{ "{:,}".format(c.params_total|int) }}</td><td class="num">{{ c.training_time_min }}</td>
+            <td>{% if c.selected_by_val == 'True' %}<span class="badge badge-green">selected</span>{% endif %}{% if c.model == data.run %} <span class="badge badge-teal">in app</span>{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% if data.stats.mcnemar %}
+  <div class="grid g-2 mt">
+    <div class="card">
+      <h3>Difference ResNet-50 − EfficientNetB0 (tuned runs)</h3>
+      <table class="table mt-s">
+        {% for key, label in [('accuracy','Accuracy'), ('balanced_accuracy','Balanced accuracy'), ('macro_f1','Macro F1'), ('mel_recall','Melanoma recall')] %}
+        {% set d = data.stats.difference_ci95[key] %}
+        <tr><td>{{ label }}</td><td class="num">{{ '%+.3f' % d.value }}</td>
+          <td class="num small muted">95% CI [{{ '%+.3f' % d.ci95[0] }}, {{ '%+.3f' % d.ci95[1] }}]</td>
+          <td>{% if d.ci95[0] > 0 or d.ci95[1] < 0 %}<span class="badge badge-green">clear</span>{% else %}<span class="badge">not separable</span>{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="card">
+      <h3>McNemar tests (paired predictions)</h3>
+      {% set mc = data.stats.mcnemar %}{% set mm = data.stats.mcnemar_melanoma %}
+      <p class="small mt-s">All test images: {{ mc.only_efficientnet_tuned_correct }} correct only for EfficientNetB0,
+        {{ mc.only_resnet50_tuned_correct }} only for ResNet-50 (p = {{ mc.p_value }}).</p>
+      <p class="small">Melanomas found by only one model: EfficientNetB0 {{ mm.only_efficientnet_tuned_found }},
+        ResNet-50 {{ mm.only_resnet50_tuned_found }} (p = {{ mm.p_value }}).</p>
+      <p class="small muted">ResNet-50 was chosen for the app because it had the higher validation balanced accuracy and validation
+        melanoma recall; the test-set statistics agree with this choice.</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- XAI -->
+<div class="tab-panel" data-panel="xai" hidden>
+  <div class="grid g-2">
+    <div class="card">
+      <h3>What is Grad-CAM?</h3>
+      <p class="small mt-s">Gradient-weighted Class Activation Mapping (Selvaraju et al., 2017) shows which image regions influenced
+        a prediction. It needs no retraining and works on the trained model.</p>
+      <details class="more mt-s"><summary>How the heatmap is generated</summary>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Take the feature maps of the last convolutional layer (<span class="mono">{{ 'conv5_block3_out' if 'resnet' in data.run else 'top_activation' }}</span>, 7 × 7).</li>
+          <li>Compute the gradient of the predicted class score with respect to these maps.</li>
+          <li>Average the gradients per channel to get one weight per feature map.</li>
+          <li>Weighted sum of the maps, ReLU, scale to 0–1, resize to 224 × 224 and colour (red = stronger).</li>
+        </ol></details>
+      <details class="more"><summary>Why explainability matters</summary>
+        <p class="small">A heatmap lets a user check whether the model looked at the lesion or at artefacts such as the dark
+          dermatoscope border, rulers or hairs — a plausibility check, not a proof of correctness.</p></details>
+    </div>
+    <div class="card">
+      <h3>Observed behaviour</h3>
+      <p class="small mt-s">In the examined test examples the strongest activation of {{ data.label }} lay on the lesion; its wrong
+        examples were mostly nevi predicted as melanoma with low confidence. For one EfficientNetB0 example the heatmap focused on the
+        image corners — the model used an artefact. These are qualitative observations from 12 examples only.</p>
+    </div>
+  </div>
+  {% if data.gradcam_grid %}
+  <div class="card mt"><h3>Grad-CAM examples from the test set (top: input, bottom: overlay)</h3>
+    <img class="mt-s" src="{{ url_for('results_figure', name='gradcam_grid') }}" alt="Grad-CAM examples" style="width:100%;border-radius:10px"></div>
+  {% endif %}
+</div>
+
+<!-- limitations -->
+<div class="tab-panel" data-panel="limits" hidden>
+  <div class="card prose">
+    <h3>Research limitations</h3>
+    <ul class="mt-s">
+      <li><strong>Dataset:</strong> a single dataset (HAM10000), mostly pigmented lesions from lighter skin types; common conditions such as acne or eczema are not covered and there is no "unknown" class.</li>
+      <li><strong>Class imbalance:</strong> df and vasc have very few test images; balanced accuracy has wide confidence intervals (about 0.57–0.73).</li>
+      <li><strong>Image type:</strong> trained and tested on dermoscopic images only; phone photographs were not evaluated.</li>
+      <li><strong>Generalization:</strong> one split and one training run per setting; no external test set; probabilities are not calibrated.</li>
+      <li><strong>No clinical validation:</strong> predictions, heatmaps and advice were not reviewed by dermatologists.</li>
+      <li><strong>Rule-based guidance:</strong> general text with self-reported profile answers; the rules are not clinically validated and the profile does not change the prediction.</li>
+      <li><strong>Explainability:</strong> Grad-CAM is coarse (7 × 7) and evaluated only qualitatively.</li>
+    </ul>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const buttons = document.querySelectorAll("#tabs button");
+  function open(key) {
+    buttons.forEach(b => b.classList.toggle("on", b.dataset.tab === key));
+    document.querySelectorAll(".tab-panel").forEach(p => { p.hidden = p.dataset.panel !== key; });
+    history.replaceState(null, "", "#" + key);
+  }
+  buttons.forEach(b => b.addEventListener("click", () => open(b.dataset.tab)));
+  const start = location.hash.slice(1);
+  if ([...buttons].some(b => b.dataset.tab === start)) open(start);
+})();
+</script>
+{% endblock %}

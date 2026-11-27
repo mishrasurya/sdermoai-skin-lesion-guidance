@@ -1,0 +1,42 @@
+{
+  "model": "resnet50",
+  "stage1_epochs_run": 15,
+  "stage2_epochs_run": 9,
+  "stage1_time_sec": 545.7,
+  "stage2_time_sec": 405.6,
+  "total_time_sec": 951.2,
+  "params_total": 23602055,
+  "params_trainable_stage1": 14343,
+  "params_trainable_stage2": 14443015,
+  "best_val_loss_stage1": 0.8912630677223206,
+  "best_val_loss_stage2": 0.8144484758377075,
+  "device": "GPU ['/physical_device:GPU:0']",
+  "machine": "macOS-26.5.2-arm64-arm-64bit",
+  "tensorflow": "2.18.1",
+  "train_images": 6959,
+  "val_images": 1529,
+  "class_weights": {
+    "akiec": 4.4781209781209785,
+    "bcc": 2.848546868604175,
+    "bkl": 1.2910946196660482,
+    "df": 10.805900621118013,
+    "mel": 1.289420048174912,
+    "nv": 0.21324385610099897,
+    "vasc": 10.689708141321045
+  },
+  "settings": {
+    "stage1": {
+      "learning_rate": 0.001,
+      "max_epochs": 15
+    },
+    "stage2": {
+      "learning_rate": 1e-05,
+      "max_epochs": 20,
+      "unfreeze_last": 30
+    },
+    "early_stopping_patience": 5,
+    "reduce_lr_patience": 2,
+    "reduce_lr_factor": 0.2
+  },
+  "smoke_test": false
+}

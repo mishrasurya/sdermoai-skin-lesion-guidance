@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result{% endblock %}
+{% block heading %}Skin Analysis — Results{% endblock %}
+{% block content %}
+{% set rec = r.recommendation %}
+{% set changed = rec.profile_used.get('lesion_changed') == 'yes' %}
+<div class="row" style="justify-content:space-between">
+  <span class="small muted">Analysis date: {{ fmt_time(r.created_at) }} · Model: {{ r.model }}</span>
+  <a class="btn btn-primary btn-sm" id="new-analysis" href="{{ url_for('analyze') }}"><svg class="icon icon-sm"><use href="#i-upload"/></svg>Analyze another image</a>
+</div>
+
+<div class="card mt">
+  <div class="stepper" style="margin-bottom:14px">
+    <div class="step done"><span class="step-num">1</span>Upload Image</div><div class="step-line"></div>
+    <div class="step done"><span class="step-num">2</span>Skin Profile</div><div class="step-line"></div>
+    <div class="step done"><span class="step-num">3</span>Analyze</div><div class="step-line"></div>
+    <div class="step active"><span class="step-num">4</span>Results</div>
+  </div>
+  <div class="alert alert-success"><svg class="icon"><use href="#i-check"/></svg>
+    <div><strong>Analysis complete</strong>These are the outputs of the {{ r.model }} model for the uploaded image.</div></div>
+</div>
+
+<div class="result-grid mt">
+  <section class="card">
+    <h3>Uploaded image</h3>
+    <img class="result-img mt-s" src="{{ url_for('history_file', rid=r.id, name='original.jpg') }}" alt="Uploaded skin lesion image">
+    {% if rec.profile_used %}
+    <h3 class="mt">Profile answers used</h3>
+    <div class="chips mt-s">
+      {% for k, v in rec.profile_used.items() %}<span class="chip">{{ options.get(k, {}).get('options', {}).get(v, v) }}</span>{% endfor %}
+    </div>
+    {% else %}
+    <p class="small muted mt">No skin profile given; guidance is not personalized.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <span class="badge badge-teal">Predicted class</span>
+    <div class="pred-class">{{ r.full_name }} ({{ r.class }})</div>
+    <div class="pred-conf">{{ '%.1f' % (r.confidence * 100) }}%</div>
+    <div class="small muted">Classification confidence — the model's probability for this class, <strong>not</strong> medical certainty.</div>
+
+    <h3 class="mt">Top 3 predictions</h3>
+    <div id="top3">
+      {% for t in r.top3 %}
+      <div class="prob">
+        <div class="prob-head"><span>{{ t.full_name }} ({{ t.class }})</span><strong>{{ '%.1f' % (t.prob * 100) }}%</strong></div>
+        <div class="prob-bar"><span style="width:{{ '%.1f' % (t.prob * 100) }}%"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+    <details class="more mt-s">
+      <summary>All 7 class probabilities</summary>
+      <table class="table">
+        {% for c, p in r.probabilities.items()|sort(attribute='1', reverse=True) %}
+        <tr><td>{{ class_names[c] }} ({{ c }})</td><td class="num">{{ '%.2f' % (p * 100) }}%</td></tr>
+        {% endfor %}
+      </table>
+    </details>
+    {% if rec.low_confidence %}
+    <div class="alert alert-warn mt-s"><svg class="icon"><use href="#i-alert"/></svg>
+      <span>The model is not sure: the highest probability is below 60%, and the probabilities are spread over several classes.</span></div>
+    {% endif %}
+  </section>
+
+  <section class="card result-cam">
+    <div class="card-head"><h3>Grad-CAM visualization</h3><span class="spacer"></span>
+      <div class="seg" role="tablist" id="cam-mode">
+        <button type="button" data-mode="original">Original</button>
+        <button type="button" data-mode="heatmap">Heatmap</button>
+        <button type="button" data-mode="overlay" class="on">Overlay</button>
+      </div></div>
+    <div class="cam-view">
+      <img src="{{ url_for('history_file', rid=r.id, name='input.png') }}" alt="Model input image">
+      <img id="cam-heat" src="{{ url_for('history_file', rid=r.id, name='heatmap.png') }}" alt="Grad-CAM heatmap" style="opacity:.45">
+    </div>
+    <label class="small muted mt-s" for="cam-opacity" style="display:block">Heatmap opacity</label>
+    <input class="slider" type="range" id="cam-opacity" min="0" max="100" value="45">
+    <div class="colorbar mt-s"></div>
+    <div class="row small muted" style="justify-content:space-between"><span>weaker attention</span><span>stronger attention</span></div>
+    <p class="small muted mt-s">Shown on the 224×224 image that the model actually receives.</p>
+  </section>
+</div>
+
+<section class="mt">
+  {% if rec.referral_advised %}
+  <div class="alert alert-danger"><svg class="icon"><use href="#i-steth"/></svg>
+    <div><strong>Professional assessment advised</strong>
+      <ul>
+        {% if rec.risk == 'HIGH' %}<li>The predicted class ({{ r.full_name }}) belongs to a group that needs examination by a dermatologist.</li>{% endif %}
+        {% if rec.low_confidence %}<li>The model is not sure about this image.</li>{% endif %}
+        {% if changed %}<li>You reported that the spot has changed recently — change is a warning sign (the "E" in ABCDE).</li>{% endif %}
+      </ul>
+      Please see a dermatologist. This prototype cannot rule out or confirm any condition.</div></div>
+  {% else %}
+  <div class="alert alert-warn"><svg class="icon"><use href="#i-alert"/></svg>
+    <div><strong>This is not a confirmation that the lesion is harmless</strong>{{ rec.benign_notice }}
+      See a doctor if you notice any of these signs:
+      <ul>{% for s in rec.warning_signs %}<li>{{ s }}</li>{% endfor %}</ul></div></div>
+  {% endif %}
+</section>
+
+<div class="grid g-2 mt">
+  <section class="card">
+    <h3 class="row"><svg class="icon" style="color:var(--teal-2)"><use href="#i-guide"/></svg>Guidance summary</h3>
+    <p class="mt-s">{{ rec.summary }}</p>
+    {% if rec.personal_notes %}
+    <ul class="list-check mt-s">{% for n in rec.personal_notes[:2] %}<li class="ok"><svg class="icon"><use href="#i-check"/></svg>{{ n }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="row mt">
+      <a class="btn btn-teal" href="{{ url_for('analysis_guidance', rid=r.id) }}">View personalized guidance <svg class="icon icon-sm"><use href="#i-right"/></svg></a>
+      <a class="btn btn-ghost" href="{{ url_for('analyze') }}"><svg class="icon icon-sm"><use href="#i-upload"/></svg>Analyze another image</a>
+    </div>
+  </section>
+  <section class="card">
+    <h3 class="row"><svg class="icon" style="color:var(--navy-3)"><use href="#i-eye"/></svg>Reading the Grad-CAM map</h3>
+    <p class="small mt-s">Grad-CAM uses the gradients of the predicted class with respect to the last convolutional layer of
+      {{ r.model }} to show which image regions influenced this prediction most (red = stronger).</p>
+    <p class="small muted">It explains the model's behaviour, not the disease: highlighted areas are not clinically validated lesion
+      locations, and attention on the image border or hairs can reveal a misleading prediction.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const heat = document.getElementById("cam-heat");
+  const slider = document.getElementById("cam-opacity");
+  const buttons = document.querySelectorAll("#cam-mode button");
+  function apply(mode) {
+    buttons.forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+    heat.style.opacity = mode === "original" ? 0 : mode === "heatmap" ? 1 : slider.value / 100;
+    slider.disabled = mode !== "overlay";
+  }
+  buttons.forEach(b => b.addEventListener("click", () => apply(b.dataset.mode)));
+  slider.addEventListener("input", () => apply("overlay"));
+})();
+</script>
+{% endblock %}

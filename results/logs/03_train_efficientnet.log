@@ -1,0 +1,122 @@
+2026-11-26 16:22:09.108236: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 16:22:09.108258: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 16:22:09.108261: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795690329.108273  287441 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795690329.108289  287441 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+.venv/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Train images: 6959 | Val images: 1529
+Class weights: {'akiec': 4.478, 'bcc': 2.849, 'bkl': 1.291, 'df': 10.806, 'mel': 1.289, 'nv': 0.213, 'vasc': 10.69}
+Device: GPU [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+
+=== STAGE 1: base frozen, lr = 0.001 ===
+Params total=4,058,538 trainable=8,967
+Epoch 1/15
+2026-11-26 16:22:10.258329: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+
+Epoch 1: val_loss improved from None to 1.24767, saving model to results/efficientnet/stage1_best.keras
+
+Epoch 1: finished saving model to results/efficientnet/stage1_best.keras
+218/218 - 36s - 166ms/step - accuracy: 0.4183 - loss: 1.6441 - val_accuracy: 0.5631 - val_loss: 1.2477 - learning_rate: 0.0010
+Epoch 2/15
+
+Epoch 2: val_loss did not improve from 1.24767
+218/218 - 27s - 123ms/step - accuracy: 0.5530 - loss: 1.3168 - val_accuracy: 0.5258 - val_loss: 1.2716 - learning_rate: 0.0010
+Epoch 3/15
+
+Epoch 3: val_loss improved from 1.24767 to 1.18998, saving model to results/efficientnet/stage1_best.keras
+
+Epoch 3: finished saving model to results/efficientnet/stage1_best.keras
+218/218 - 26s - 121ms/step - accuracy: 0.5581 - loss: 1.2210 - val_accuracy: 0.5350 - val_loss: 1.1900 - learning_rate: 0.0010
+Epoch 4/15
+
+Epoch 4: val_loss improved from 1.18998 to 1.15647, saving model to results/efficientnet/stage1_best.keras
+
+Epoch 4: finished saving model to results/efficientnet/stage1_best.keras
+218/218 - 27s - 123ms/step - accuracy: 0.5880 - loss: 1.1361 - val_accuracy: 0.5814 - val_loss: 1.1565 - learning_rate: 0.0010
+Epoch 5/15
+
+Epoch 5: val_loss did not improve from 1.15647
+218/218 - 29s - 134ms/step - accuracy: 0.5876 - loss: 1.1039 - val_accuracy: 0.5742 - val_loss: 1.1603 - learning_rate: 0.0010
+Epoch 6/15
+
+Epoch 6: val_loss improved from 1.15647 to 1.00147, saving model to results/efficientnet/stage1_best.keras
+
+Epoch 6: finished saving model to results/efficientnet/stage1_best.keras
+218/218 - 27s - 126ms/step - accuracy: 0.5876 - loss: 1.0775 - val_accuracy: 0.6364 - val_loss: 1.0015 - learning_rate: 0.0010
+Epoch 7/15
+
+Epoch 7: val_loss did not improve from 1.00147
+218/218 - 27s - 123ms/step - accuracy: 0.6117 - loss: 1.0327 - val_accuracy: 0.5782 - val_loss: 1.1524 - learning_rate: 0.0010
+Epoch 8/15
+
+Epoch 8: val_loss did not improve from 1.00147
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.00020000000949949026.
+218/218 - 29s - 131ms/step - accuracy: 0.6231 - loss: 1.0135 - val_accuracy: 0.6141 - val_loss: 1.0445 - learning_rate: 0.0010
+Epoch 9/15
+
+Epoch 9: val_loss did not improve from 1.00147
+218/218 - 28s - 130ms/step - accuracy: 0.6281 - loss: 0.9758 - val_accuracy: 0.6298 - val_loss: 1.0071 - learning_rate: 2.0000e-04
+Epoch 10/15
+
+Epoch 10: val_loss did not improve from 1.00147
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 4.0000001899898055e-05.
+218/218 - 28s - 127ms/step - accuracy: 0.6272 - loss: 0.9668 - val_accuracy: 0.6279 - val_loss: 1.0229 - learning_rate: 2.0000e-04
+Epoch 11/15
+
+Epoch 11: val_loss did not improve from 1.00147
+218/218 - 28s - 128ms/step - accuracy: 0.6320 - loss: 0.9791 - val_accuracy: 0.6226 - val_loss: 1.0256 - learning_rate: 4.0000e-05
+Epoch 11: early stopping
+Restoring model weights from the end of the best epoch: 6.
+
+=== STAGE 2: unfreeze last 30 layers, lr = 1e-05 ===
+Trainable params now=1,492,327
+Epoch 1/20
+
+Epoch 1: val_loss improved from None to 0.94243, saving model to models/efficientnet.keras
+
+Epoch 1: finished saving model to models/efficientnet.keras
+218/218 - 39s - 177ms/step - accuracy: 0.6241 - loss: 0.9904 - val_accuracy: 0.6442 - val_loss: 0.9424 - learning_rate: 1.0000e-05
+Epoch 2/20
+
+Epoch 2: val_loss did not improve from 0.94243
+218/218 - 31s - 142ms/step - accuracy: 0.6275 - loss: 0.9602 - val_accuracy: 0.6508 - val_loss: 0.9509 - learning_rate: 1.0000e-05
+Epoch 3/20
+
+Epoch 3: val_loss improved from 0.94243 to 0.91484, saving model to models/efficientnet.keras
+
+Epoch 3: finished saving model to models/efficientnet.keras
+218/218 - 31s - 143ms/step - accuracy: 0.6419 - loss: 0.9564 - val_accuracy: 0.6560 - val_loss: 0.9148 - learning_rate: 1.0000e-05
+Epoch 4/20
+
+Epoch 4: val_loss did not improve from 0.91484
+218/218 - 31s - 143ms/step - accuracy: 0.6341 - loss: 0.9244 - val_accuracy: 0.6324 - val_loss: 0.9893 - learning_rate: 1.0000e-05
+Epoch 5/20
+
+Epoch 5: val_loss did not improve from 0.91484
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 1.9999999494757505e-06.
+218/218 - 31s - 141ms/step - accuracy: 0.6402 - loss: 0.9079 - val_accuracy: 0.6357 - val_loss: 0.9729 - learning_rate: 1.0000e-05
+Epoch 6/20
+
+Epoch 6: val_loss did not improve from 0.91484
+218/218 - 31s - 144ms/step - accuracy: 0.6425 - loss: 0.8884 - val_accuracy: 0.6403 - val_loss: 0.9439 - learning_rate: 2.0000e-06
+Epoch 7/20
+
+Epoch 7: val_loss did not improve from 0.91484
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 3.999999989900971e-07.
+218/218 - 31s - 142ms/step - accuracy: 0.6596 - loss: 0.8754 - val_accuracy: 0.6436 - val_loss: 0.9480 - learning_rate: 2.0000e-06
+Epoch 8/20
+
+Epoch 8: val_loss did not improve from 0.91484
+218/218 - 30s - 139ms/step - accuracy: 0.6465 - loss: 0.8729 - val_accuracy: 0.6442 - val_loss: 0.9466 - learning_rate: 4.0000e-07
+Epoch 8: early stopping
+Restoring model weights from the end of the best epoch: 3.
+
+Saved model: models/efficientnet.keras
+Saved results in: results/efficientnet
+{"stage1_epochs_run": 11, "stage2_epochs_run": 8, "total_time_sec": 567.7}

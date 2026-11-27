@@ -1,0 +1,152 @@
+2026-11-26 16:31:56.642660: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3 Pro
+2026-11-26 16:31:56.642682: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 18.00 GB
+2026-11-26 16:31:56.642685: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 6.66 GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795690916.642696  300811 pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+I0000 00:00:1795690916.642711  300811 pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+.venv/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Train images: 6959 | Val images: 1529
+Class weights: {'akiec': 4.478, 'bcc': 2.849, 'bkl': 1.291, 'df': 10.806, 'mel': 1.289, 'nv': 0.213, 'vasc': 10.69}
+Device: GPU [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+
+=== STAGE 1: base frozen, lr = 0.001 ===
+Params total=23,602,055 trainable=14,343
+Epoch 1/15
+2026-11-26 16:31:57.619228: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+
+Epoch 1: val_loss improved from None to 1.63453, saving model to results/resnet50/stage1_best.keras
+
+Epoch 1: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 43s - 198ms/step - accuracy: 0.4795 - loss: 1.5926 - val_accuracy: 0.4604 - val_loss: 1.6345 - learning_rate: 0.0010
+Epoch 2/15
+
+Epoch 2: val_loss improved from 1.63453 to 1.30104, saving model to results/resnet50/stage1_best.keras
+
+Epoch 2: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 36s - 167ms/step - accuracy: 0.6030 - loss: 1.1198 - val_accuracy: 0.5363 - val_loss: 1.3010 - learning_rate: 0.0010
+Epoch 3/15
+
+Epoch 3: val_loss improved from 1.30104 to 1.00438, saving model to results/resnet50/stage1_best.keras
+
+Epoch 3: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 36s - 166ms/step - accuracy: 0.6257 - loss: 1.0182 - val_accuracy: 0.6226 - val_loss: 1.0044 - learning_rate: 0.0010
+Epoch 4/15
+
+Epoch 4: val_loss did not improve from 1.00438
+218/218 - 36s - 166ms/step - accuracy: 0.6410 - loss: 0.9653 - val_accuracy: 0.5762 - val_loss: 1.1964 - learning_rate: 0.0010
+Epoch 5/15
+
+Epoch 5: val_loss improved from 1.00438 to 0.98424, saving model to results/resnet50/stage1_best.keras
+
+Epoch 5: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 36s - 167ms/step - accuracy: 0.6570 - loss: 0.8901 - val_accuracy: 0.6279 - val_loss: 0.9842 - learning_rate: 0.0010
+Epoch 6/15
+
+Epoch 6: val_loss improved from 0.98424 to 0.98369, saving model to results/resnet50/stage1_best.keras
+
+Epoch 6: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 36s - 164ms/step - accuracy: 0.6649 - loss: 0.8682 - val_accuracy: 0.6442 - val_loss: 0.9837 - learning_rate: 0.0010
+Epoch 7/15
+
+Epoch 7: val_loss did not improve from 0.98369
+218/218 - 36s - 163ms/step - accuracy: 0.6899 - loss: 0.7965 - val_accuracy: 0.5755 - val_loss: 1.1820 - learning_rate: 0.0010
+Epoch 8/15
+
+Epoch 8: val_loss did not improve from 0.98369
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.00020000000949949026.
+218/218 - 36s - 164ms/step - accuracy: 0.6842 - loss: 0.8076 - val_accuracy: 0.6037 - val_loss: 1.0522 - learning_rate: 0.0010
+Epoch 9/15
+
+Epoch 9: val_loss did not improve from 0.98369
+218/218 - 36s - 163ms/step - accuracy: 0.6969 - loss: 0.7478 - val_accuracy: 0.6167 - val_loss: 1.0439 - learning_rate: 2.0000e-04
+Epoch 10/15
+
+Epoch 10: val_loss improved from 0.98369 to 0.89126, saving model to results/resnet50/stage1_best.keras
+
+Epoch 10: finished saving model to results/resnet50/stage1_best.keras
+218/218 - 36s - 165ms/step - accuracy: 0.7080 - loss: 0.6996 - val_accuracy: 0.6625 - val_loss: 0.8913 - learning_rate: 2.0000e-04
+Epoch 11/15
+
+Epoch 11: val_loss did not improve from 0.89126
+218/218 - 36s - 164ms/step - accuracy: 0.7053 - loss: 0.6955 - val_accuracy: 0.6272 - val_loss: 1.0141 - learning_rate: 2.0000e-04
+Epoch 12/15
+
+Epoch 12: val_loss did not improve from 0.89126
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 4.0000001899898055e-05.
+218/218 - 36s - 164ms/step - accuracy: 0.7034 - loss: 0.7063 - val_accuracy: 0.6579 - val_loss: 0.9108 - learning_rate: 2.0000e-04
+Epoch 13/15
+
+Epoch 13: val_loss did not improve from 0.89126
+218/218 - 36s - 164ms/step - accuracy: 0.7158 - loss: 0.6706 - val_accuracy: 0.6573 - val_loss: 0.9113 - learning_rate: 4.0000e-05
+Epoch 14/15
+
+Epoch 14: val_loss did not improve from 0.89126
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 8.000000525498762e-06.
+218/218 - 36s - 164ms/step - accuracy: 0.7123 - loss: 0.6758 - val_accuracy: 0.6455 - val_loss: 0.9343 - learning_rate: 4.0000e-05
+Epoch 15/15
+
+Epoch 15: val_loss did not improve from 0.89126
+218/218 - 36s - 164ms/step - accuracy: 0.7163 - loss: 0.6689 - val_accuracy: 0.6442 - val_loss: 0.9335 - learning_rate: 8.0000e-06
+Epoch 15: early stopping
+Restoring model weights from the end of the best epoch: 10.
+
+=== STAGE 2: unfreeze last 30 layers, lr = 1e-05 ===
+Trainable params now=14,443,015
+Epoch 1/20
+
+Epoch 1: val_loss improved from None to 1.01008, saving model to models/resnet50.keras
+
+Epoch 1: finished saving model to models/resnet50.keras
+218/218 - 50s - 230ms/step - accuracy: 0.7089 - loss: 0.7157 - val_accuracy: 0.6141 - val_loss: 1.0101 - learning_rate: 1.0000e-05
+Epoch 2/20
+
+Epoch 2: val_loss improved from 1.01008 to 0.94823, saving model to models/resnet50.keras
+
+Epoch 2: finished saving model to models/resnet50.keras
+218/218 - 45s - 209ms/step - accuracy: 0.7202 - loss: 0.6368 - val_accuracy: 0.6521 - val_loss: 0.9482 - learning_rate: 1.0000e-05
+Epoch 3/20
+
+Epoch 3: val_loss improved from 0.94823 to 0.81961, saving model to models/resnet50.keras
+
+Epoch 3: finished saving model to models/resnet50.keras
+218/218 - 45s - 206ms/step - accuracy: 0.7346 - loss: 0.5683 - val_accuracy: 0.6880 - val_loss: 0.8196 - learning_rate: 1.0000e-05
+Epoch 4/20
+
+Epoch 4: val_loss improved from 0.81961 to 0.81445, saving model to models/resnet50.keras
+
+Epoch 4: finished saving model to models/resnet50.keras
+218/218 - 44s - 204ms/step - accuracy: 0.7656 - loss: 0.5010 - val_accuracy: 0.6985 - val_loss: 0.8144 - learning_rate: 1.0000e-05
+Epoch 5/20
+
+Epoch 5: val_loss did not improve from 0.81445
+218/218 - 44s - 202ms/step - accuracy: 0.7735 - loss: 0.4748 - val_accuracy: 0.6579 - val_loss: 0.9593 - learning_rate: 1.0000e-05
+Epoch 6/20
+
+Epoch 6: val_loss did not improve from 0.81445
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 1.9999999494757505e-06.
+218/218 - 44s - 204ms/step - accuracy: 0.7862 - loss: 0.4424 - val_accuracy: 0.6154 - val_loss: 1.1448 - learning_rate: 1.0000e-05
+Epoch 7/20
+
+Epoch 7: val_loss did not improve from 0.81445
+218/218 - 45s - 205ms/step - accuracy: 0.8028 - loss: 0.3856 - val_accuracy: 0.6802 - val_loss: 0.8803 - learning_rate: 2.0000e-06
+Epoch 8/20
+
+Epoch 8: val_loss did not improve from 0.81445
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 3.999999989900971e-07.
+218/218 - 43s - 198ms/step - accuracy: 0.8056 - loss: 0.3758 - val_accuracy: 0.6795 - val_loss: 0.8803 - learning_rate: 2.0000e-06
+Epoch 9/20
+
+Epoch 9: val_loss did not improve from 0.81445
+218/218 - 44s - 202ms/step - accuracy: 0.8115 - loss: 0.3501 - val_accuracy: 0.6769 - val_loss: 0.8865 - learning_rate: 4.0000e-07
+Epoch 9: early stopping
+Restoring model weights from the end of the best epoch: 4.
+
+Saved model: models/resnet50.keras
+Saved results in: results/resnet50
+{"stage1_epochs_run": 15, "stage2_epochs_run": 9, "total_time_sec": 951.2}
