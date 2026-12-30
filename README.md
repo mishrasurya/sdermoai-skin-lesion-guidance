@@ -1,6 +1,6 @@
 # Deep Learning Based Skin Disease Detection and Personalized Skincare Recommendation System
 
-M.Tech thesis, IIT Patna. Student: Surya Prakash Mishra (Roll No. 25s08res74). Supervisor: Prof. Rajiv Misra.
+M.Tech thesis, IIT Patna. Student: Surya Prakash Mishra (Roll No. 25s08res74). Supervisor: Kushlam Chaurasia, Vice President, Jefferies Pune (June 2026 – Present)
 
 A CNN classifies a dermoscopic image into one of the seven HAM10000 classes
 (akiec, bcc, bkl, df, mel, nv, vasc), Grad-CAM shows which part of the image the model used,
